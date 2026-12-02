@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Say the word</title>
-<style>body{margin:0;padding:12px;background:transparent}</style>
+<style>
+/* BRAND FONTS: put the font files in /english-course/assets/fonts/ with these exact names (woff2, ttf or otf) */
+@import url("https://fonts.googleapis.com/css2?family=Schoolbell&display=swap");
+@font-face{font-family:"Hangyaboly";src:url("/english-course/assets/fonts/Hangyaboly.woff2") format("woff2"),url("/english-course/assets/fonts/Hangyaboly.ttf") format("truetype"),url("/english-course/assets/fonts/Hangyaboly.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Bobby Jones Soft";src:url("/english-course/assets/fonts/BobbyJonesSoft.woff2") format("woff2"),url("/english-course/assets/fonts/BobbyJonesSoft.ttf") format("truetype"),url("/english-course/assets/fonts/BobbyJonesSoft.otf") format("opentype");font-display:swap}
+body{margin:0;padding:12px;background:transparent}
+     
+</style>
 </head>
 <body>
 <!-- SAY THE WORD (picture flashcards): see a picture, say the word out loud.
@@ -13,24 +20,24 @@
      Needs a browser with speech recognition (Chrome, Edge, Safari). Edit the ITEMS list near the bottom. -->
 <div id="fc">
   <style>
-    #fc{--ink:#1c2b3a;--mute:#5b6b7a;--bg:#f2f6f9;--line:#d5dee6;--acc:#0d7a85;--ok:#2e8b57;--bad:#d23f3f;--rec:#d23f3f;
+    #fc{--ink:#2a2a24;--mute:#6a5545;--bg:#f1dfd1;--line:#d2b9a3;--acc:#34631f;--ok:#2e8b57;--bad:#d23f3f;--rec:#d23f3f;
       max-width:520px;margin:0 auto;padding:20px;background:var(--bg);border:1px solid var(--line);
       border-radius:12px;font-family:system-ui,sans-serif;color:var(--ink);box-sizing:border-box}
     #fc *{box-sizing:border-box}
     #fc [hidden]{display:none!important}
     #fc .langbar{display:flex;justify-content:flex-end;margin:-6px 0 8px}
     #fc button.lang{font-size:13px;padding:4px 12px;border-width:1px}
-    #fc .title{font:700 22px Georgia,serif;margin:0 0 6px}
+    #fc .title{font:700 22px Georgia,serif;color:#9c5a26;margin:0 0 6px}
     #fc .sub{font-size:15px;color:var(--mute);margin:0 0 14px;line-height:1.45}
     #fc .note{font-size:13px;color:var(--mute);margin:12px 0 0;line-height:1.4}
     #fc .prog{font-size:14px;color:var(--mute);margin:0 0 10px}
     #fc .bar{height:6px;background:var(--line);border-radius:3px;margin:0 0 16px;overflow:hidden}
-    #fc .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+    #fc .bar i{display:block;height:100%;width:0;background:#9c5a26;transition:width .3s}
     #fc button{font:600 15px system-ui,sans-serif;padding:9px 20px;border-radius:999px;border:1.5px solid var(--acc);
       background:#fff;color:var(--acc);cursor:pointer}
     #fc button:hover:not(:disabled){background:var(--acc);color:#fff}
     #fc button.main{background:var(--acc);color:#fff}
-    #fc button.main:hover:not(:disabled){background:#0a646d}
+    #fc button.main:hover:not(:disabled){background:#5F6913}
     #fc button.on{background:var(--rec);border-color:var(--rec);color:#fff}
     #fc button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
     #fc button:disabled{opacity:.4;cursor:not-allowed}
@@ -64,7 +71,9 @@
     #fc .status{font-size:15px;text-align:center;margin:10px 0 0;min-height:22px;color:var(--mute)}
     #fc .status.good{color:var(--ok);font-weight:600}
     #fc .final{text-align:center}
-    #fc .big{font:700 48px Georgia,serif;margin:6px 0}
+    #fc .big{font:700 48px Georgia,serif;color:#9c5a26;margin:6px 0}
+  #fc .title,#fc .topic{font-family:"Hangyaboly",Georgia,serif;font-weight:400}
+#fc .big{font-family:"Bobby Jones Soft","Hangyaboly",Georgia,serif;font-weight:400}
   </style>
 
   <div class="langbar"><button type="button" class="lang" id="fc-lang"></button></div>
