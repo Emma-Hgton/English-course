@@ -2,13 +2,20 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Say it</title>
-<style>body{margin:0;padding:12px;background:transparent}</style>
+<style>
+/* BRAND FONTS: put the font files in /english-course/assets/fonts/ with these exact names (woff2, ttf or otf) */
+@import url("https://fonts.googleapis.com/css2?family=Schoolbell&display=swap");
+@font-face{font-family:"Hangyaboly";src:url("/english-course/assets/fonts/Hangyaboly.woff2") format("woff2"),url("/english-course/assets/fonts/Hangyaboly.ttf") format("truetype"),url("/english-course/assets/fonts/Hangyaboly.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Bobby Jones Soft";src:url("/english-course/assets/fonts/BobbyJonesSoft.woff2") format("woff2"),url("/english-course/assets/fonts/BobbyJonesSoft.ttf") format("truetype"),url("/english-course/assets/fonts/BobbyJonesSoft.otf") format("opentype");font-display:swap}
+
+body{margin:0;padding:12px;background:transparent}     
+</style>
 </head><body>
 <!-- SAY IT WIDGET (multi-phrase): paste into a custom HTML/code block on your course platform.
      Edit the PHRASES list near the bottom to add, remove or change rows. -->
 <div id="sayit">
   <style>
-    #sayit{--ink:#2a2a24;--mute:#6a5545;--bg:#f1dfd1;--line:#d5dee6;--acc:#34631f;--rec:#d23f3f;
+    #sayit{--ink:#2a2a24;--mute:#6a5545;--bg:#f1dfd1;--line:#d2b9a3;--acc:#34631f;--rec:#d23f3f;
       max-width:640px;margin:0 auto;padding:16px 18px;background:var(--bg);border:1px solid var(--line);
       border-radius:12px;font-family:system-ui,sans-serif;color:var(--ink);box-sizing:border-box}
     #sayit *{box-sizing:border-box}
