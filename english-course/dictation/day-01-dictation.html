@@ -4,28 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dictation</title>
-<style>body{margin:0;padding:12px;background:transparent}</style>
+<style>
+/* BRAND FONTS: put the font files in /english-course/assets/fonts/ with these exact names (woff2, ttf or otf) */
+@import url("https://fonts.googleapis.com/css2?family=Schoolbell&display=swap");
+@font-face{font-family:"Hangyaboly";src:url("/english-course/assets/fonts/Hangyaboly.woff2") format("woff2"),url("/english-course/assets/fonts/Hangyaboly.ttf") format("truetype"),url("/english-course/assets/fonts/Hangyaboly.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Bobby Jones Soft";src:url("/english-course/assets/fonts/BobbyJonesSoft.woff2") format("woff2"),url("/english-course/assets/fonts/BobbyJonesSoft.ttf") format("truetype"),url("/english-course/assets/fonts/BobbyJonesSoft.otf") format("opentype");font-display:swap}
+body{margin:0;padding:12px;background:transparent}</style>
 </head>
 <body>
 <!-- DICTATION WIDGET (Day 1): listen, type what you hear, get a score.
      Edit the ITEMS list near the bottom to add, remove or change phrases. -->
 <div id="dk">
   <style>
-    #dk{--ink:#1c2b3a;--mute:#5b6b7a;--bg:#f2f6f9;--line:#d5dee6;--acc:#0d7a85;--ok:#2e8b57;--bad:#d23f3f;
+    #dk{--ink:#2a2a24;--mute:#6a5545;--bg:#f1dfd1;--line:#d2b9a3;--acc:#34631f;--ok:#2e8b57;--bad:#d23f3f;
       max-width:560px;margin:0 auto;padding:20px;background:var(--bg);border:1px solid var(--line);
       border-radius:12px;font-family:system-ui,sans-serif;color:var(--ink);box-sizing:border-box}
     #dk *{box-sizing:border-box}
     #dk[hidden],#dk [hidden]{display:none!important}
-    #dk .title{font:700 22px Georgia,serif;margin:0 0 6px}
+    #dk .title{font:700 22px Georgia,serif;color:#9c5a26;margin:0 0 6px}
     #dk .sub{font-size:15px;color:var(--mute);margin:0 0 16px;line-height:1.4}
     #dk .prog{font-size:14px;color:var(--mute);margin:0 0 12px}
     #dk .bar{height:6px;background:var(--line);border-radius:3px;margin:0 0 16px;overflow:hidden}
-    #dk .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+    #dk .bar i{display:block;height:100%;width:0;background:#9c5a26;transition:width .3s}
     #dk button{font:600 15px system-ui,sans-serif;padding:9px 20px;border-radius:999px;border:1.5px solid var(--acc);
       background:#fff;color:var(--acc);cursor:pointer}
     #dk button:hover:not(:disabled){background:var(--acc);color:#fff}
     #dk button.main{background:var(--acc);color:#fff}
-    #dk button.main:hover:not(:disabled){background:#0a646d}
+    #dk button.main:hover:not(:disabled){background:#39813a}
     #dk button:focus-visible,#dk input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
     #dk button:disabled{opacity:.4;cursor:not-allowed}
     #dk .listen{display:block;margin:0 auto 14px;font-size:17px;padding:12px 28px}
@@ -40,24 +45,30 @@
     #dk .ans{font:700 20px Georgia,serif;margin:6px 0 2px}
     #dk .missed{font-size:14px;color:var(--mute);margin:0 0 12px}
     #dk .final{text-align:center}
-    #dk .big{font:700 48px Georgia,serif;margin:6px 0}
+    #dk .big{font:700 48px Georgia,serif;color:#9c5a26;margin:6px 0}
+  #dk .title,#dk .topic{font-family:"Hangyaboly",Georgia,serif;font-weight:400}
+#dk .big{font-family:"Bobby Jones Soft","Hangyaboly",Georgia,serif;font-weight:400}
+  #dk .langbar{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+  #dk button.lang{font-size:13px;padding:4px 12px;border-width:1px}
   </style>
 
+  <div class="langbar"><button type="button" class="lang" id="dk-lang"></button></div>
   <div id="dk-start">
-    <p class="title">Dictation</p>
+    <p class="title" data-i18n="title"></p>
     <p class="sub" id="dk-intro"></p>
-    <div class="row"><button type="button" class="main" id="dk-go">Start</button></div>
+    <div class="row"><button type="button" class="main" id="dk-go" data-i18n="start"></button></div>
   </div>
 
   <div id="dk-play" hidden>
     <p class="prog" id="dk-prog" aria-live="polite"></p>
     <div class="bar"><i id="dk-bar"></i></div>
-    <button type="button" class="listen main" id="dk-listen">&#9654; Listen</button>
+    <button type="button" class="listen main" id="dk-listen"></button>
     <p class="blanks" id="dk-blanks"></p>
     <input type="text" id="dk-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type what you hear" placeholder="Type what you hear...">
     <div class="row">
-      <button type="button" class="main" id="dk-check">Check</button>
-      <button type="button" id="dk-next" hidden>Next</button>
+      <button type="button" class="main" id="dk-check" data-i18n="check"></button>
+      <button type="button" id="dk-retry" data-i18n="retry" hidden></button>
+      <button type="button" class="main" id="dk-next" hidden></button>
     </div>
     <div class="res" id="dk-res" aria-live="polite" hidden>
       <p class="score" id="dk-score"></p>
@@ -65,28 +76,29 @@
       <p class="ans" id="dk-ans"></p>
       <p class="missed" id="dk-missed"></p>
     </div>
-    <label class="opt"><input type="checkbox" id="dk-hint" checked> Show how many words</label>
+    <label class="opt"><input type="checkbox" id="dk-hint" checked> <span data-i18n="hint"></span></label>
   </div>
 
   <div id="dk-end" class="final" hidden>
-    <p class="title">Round complete!</p>
+    <p class="title" data-i18n="endTitle"></p>
     <p class="big" id="dk-avg"></p>
     <p class="sub" id="dk-endmsg"></p>
     <div class="row">
-      <button type="button" class="main" id="dk-again">Another round</button>
+      <button type="button" class="main" id="dk-again" data-i18n="again"></button>
     </div>
   </div>
 
   <script>
   (function(){
     // ===== EDIT HERE =====
-    var ROUND_SIZE = 8;     // how many phrases in each round
-    var PASS_MARK  = 80;    // % needed for the green message
+    var ROUND_SIZE = 5;     // how many phrases in each round
+    var MIN_SCORE  = 50;    // lowest score shown. Scores run from MIN_SCORE to 100 (use 0 for a normal 0-100 scale)
+    var PASS_MARK  = 70;    // score needed for the green message (on the scale above)
     var AUDIO_BASE = "/english-course/assets/day-01/audio/"; // folder with your recordings
-    var AUDIO_EXT  = ".m4a";                                   // extension of your recordings
+    var AUDIO_EXT  = ".m4a";                                   // used only when "file" has no extension of its own
 
     // text: the phrase (shown after Check, and spoken by the browser voice if there is no recording)
-    // file: name of the recording WITHOUT the extension (leave "" to use the browser voice)
+    // file: name of the recording WITH its extension, .m4a or .mp3 (leave "" to use the browser voice)
     // alt:  optional list of other answers that should also count as correct
     var ITEMS=[
       {text:"Hello!",                 file:"01-hello.m4a"},
@@ -107,6 +119,58 @@
       {text:"New phone", file:"new-phone.mp3"}, {text:"Old phone", file:"old-phone.mp3"},
       {text:"New shoes", file:"new-shoes.mp3"}, {text:"Old shoes", file:"old-shoes.mp3"}
     ];
+
+    // Instructions in both languages. The phrases themselves always stay in English.
+    var T={
+      "en": {
+        "langBtn": "Español",
+        "langLabel": "Cambiar a español",
+        "title": "Dictation",
+        "intro": "Listen and type what you hear. Each round has {n} phrases. Press Listen as many times as you need.",
+        "start": "Start",
+        "prog": "Phrase {i} of {n}",
+        "listen": "Listen",
+        "placeholder": "Type what you hear...",
+        "inLabel": "Type what you hear",
+        "check": "Check",
+        "retry": "Try again",
+        "next": "Next",
+        "seeScore": "See my score",
+        "perfect": "Perfect!",
+        "good": "Very good!",
+        "low": "Keep practicing. Listen again and compare.",
+        "missed": "Missed: ",
+        "hint": "Show how many words",
+        "endTitle": "Round complete!",
+        "endGood": "Great work! Try another round with different phrases.",
+        "endLow": "Good practice. Try another round, you will improve.",
+        "again": "Another round"
+      },
+      "es": {
+        "langBtn": "English",
+        "langLabel": "Switch to English",
+        "title": "Dictado",
+        "intro": "Escucha y escribe lo que oyes. Cada ronda tiene {n} frases. Presiona Escuchar las veces que necesites.",
+        "start": "Comenzar",
+        "prog": "Frase {i} de {n}",
+        "listen": "Escuchar",
+        "placeholder": "Escribe lo que oyes...",
+        "inLabel": "Escribe lo que oyes",
+        "check": "Comprobar",
+        "retry": "Intentar de nuevo",
+        "next": "Siguiente",
+        "seeScore": "Ver mi puntaje",
+        "perfect": "¡Perfecto!",
+        "good": "¡Muy bien!",
+        "low": "Sigue practicando. Escucha otra vez y compara.",
+        "missed": "Te faltó: ",
+        "hint": "Mostrar cuántas palabras",
+        "endTitle": "¡Ronda completa!",
+        "endGood": "¡Buen trabajo! Prueba otra ronda con frases diferentes.",
+        "endLow": "Buena práctica. Prueba otra ronda y mejorarás.",
+        "again": "Otra ronda"
+      }
+    };
     // =====================
 
     //#GRADE-START
@@ -138,9 +202,39 @@
     //#GRADE-END
 
     var $=function(i){return document.getElementById(i)};
-    var round=[],idx=0,scores=[],queue=[],graded=false,audio=null;
+    var round=[],idx=0,scores=[],queue=[],graded=false,audio=null,last=null,endAvg=null;
 
-    $("dk-intro").textContent="Listen and type what you hear. Each round has "+ROUND_SIZE+" phrases. Press Listen as many times as you need.";
+    var DEFAULT_LANG = "en";  // language of the instructions when the page opens: "en" or "es"
+    var lang=(DEFAULT_LANG==="es")?"es":"en";
+    try{var savedLang=localStorage.getItem("dk-lang");if(savedLang==="en"||savedLang==="es")lang=savedLang}catch(e){}
+    function tr(k,v){
+      var s=(T[lang]&&T[lang][k])||T.en[k]||k;
+      if(v)for(var n in v)s=s.split("{"+n+"}").join(v[n]);
+      return s;
+    }
+    function paintLang(){
+      document.getElementById("dk").setAttribute("lang",lang);
+      var b=document.getElementById("dk-lang");
+      b.textContent=tr("langBtn");b.setAttribute("aria-label",tr("langLabel"));b.setAttribute("lang",lang==="en"?"es":"en");
+      var els=document.getElementById("dk").querySelectorAll("[data-i18n]");
+      for(var i=0;i<els.length;i++)els[i].textContent=tr(els[i].getAttribute("data-i18n"));
+    }
+
+    function paintProg(){if(round.length)$("dk-prog").textContent=tr("prog",{i:idx+1,n:round.length})}
+    function paintNext(){if(round.length)$("dk-next").textContent=tr(idx===round.length-1?"seeScore":"next")}
+    function paintResult(){
+      if(!last)return;
+      $("dk-msg").textContent=last.perfect?tr("perfect"):(last.good?tr("good"):tr("low"));
+      $("dk-missed").textContent=last.miss.length?(tr("missed")+last.miss.join(", ")):"";
+    }
+    function paintEnd(){if(endAvg!==null)$("dk-endmsg").textContent=endAvg>=PASS_MARK?tr("endGood"):tr("endLow")}
+    function render(){
+      paintLang();
+      $("dk-intro").textContent=tr("intro",{n:ROUND_SIZE});
+      $("dk-listen").textContent="\u25B6 "+tr("listen");
+      $("dk-in").placeholder=tr("placeholder");$("dk-in").setAttribute("aria-label",tr("inLabel"));
+      paintProg();paintNext();paintResult();paintEnd();
+    }
 
     function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 
@@ -180,46 +274,62 @@
     function show(id){["dk-start","dk-play","dk-end"].forEach(function(x){$(x).hidden=(x!==id)})}
 
     function startRound(){
-      round=draw(ROUND_SIZE);idx=0;scores=[];show("dk-play");showPhrase();
+      round=draw(ROUND_SIZE);idx=0;scores=[];last=null;show("dk-play");showPhrase();
     }
     function showPhrase(){
       var it=round[idx];graded=false;
-      $("dk-prog").textContent="Phrase "+(idx+1)+" of "+round.length;
+      paintProg();
       $("dk-bar").style.width=(idx/round.length*100)+"%";
       $("dk-blanks").textContent=$("dk-hint").checked?blanks(it):"";
       $("dk-in").value="";$("dk-in").disabled=false;
-      $("dk-check").hidden=false;$("dk-next").hidden=true;$("dk-res").hidden=true;
-      $("dk-next").textContent=(idx===round.length-1)?"See my score":"Next";
+      $("dk-check").hidden=false;$("dk-next").hidden=true;$("dk-retry").hidden=true;$("dk-res").hidden=true;
+      paintNext();
       $("dk-in").focus();play(it);
     }
     function check(){
       if(graded)return;
       var it=round[idx],typed=$("dk-in").value;
       if(!typed.trim()){$("dk-in").focus();return}
-      var g=grade(it.text,it.alt,typed);graded=true;scores.push(g.pct);
-      var sc=$("dk-score");sc.textContent=g.pct+"%";sc.className="score "+(g.pct>=PASS_MARK?"good":"low");
-      $("dk-msg").textContent=g.pct===100?"Perfect!":(g.pct>=PASS_MARK?"Very good!":"Keep practicing. Listen again and compare.");
+      var g=grade(it.text,it.alt,typed);graded=true;
+      // raw 0-100 becomes MIN_SCORE-100 (with the default 50: 0 -> 50, 50 -> 75, 100 -> 100)
+      var shown=Math.round(MIN_SCORE+g.pct*(100-MIN_SCORE)/100);
+      scores[idx]=shown; // a new try replaces the earlier score for this phrase
+      var sc=$("dk-score");sc.textContent=shown+"%";sc.className="score "+(shown>=PASS_MARK?"good":"low");
       $("dk-ans").textContent=g.cand;
       var miss=[];g.words.forEach(function(w,i){if(!g.ok[i])miss.push(w)});
-      $("dk-missed").textContent=miss.length?("Missed: "+miss.join(", ")):"";
+      last={perfect:g.pct===100,good:shown>=PASS_MARK,miss:miss};paintResult();
       $("dk-res").hidden=false;$("dk-in").disabled=true;
       $("dk-check").hidden=true;$("dk-next").hidden=false;$("dk-next").focus();
+      $("dk-retry").hidden=(g.pct===100); // no need to try again after a perfect answer
+    }
+    function retry(){
+      graded=false;
+      $("dk-in").value="";$("dk-in").disabled=false;
+      $("dk-res").hidden=true;$("dk-retry").hidden=true;$("dk-next").hidden=true;$("dk-check").hidden=false;
+      $("dk-in").focus();play(round[idx]);
     }
     function next(){
       if(idx<round.length-1){idx++;showPhrase();return}
       var avg=Math.round(scores.reduce(function(a,b){return a+b},0)/scores.length);
       $("dk-avg").textContent=avg+"%";
-      $("dk-endmsg").textContent=avg>=PASS_MARK?"Great work! Try another round with different phrases.":"Good practice. Try another round, you will improve.";
+      endAvg=avg;paintEnd();
       $("dk-bar").style.width="100%";show("dk-end");
     }
 
+    document.getElementById("dk-lang").onclick=function(){
+      lang=(lang==="en")?"es":"en";
+      try{localStorage.setItem("dk-lang",lang)}catch(e){}
+      render();
+    };
     $("dk-go").onclick=startRound;
     $("dk-again").onclick=startRound;
     $("dk-listen").onclick=function(){if(round[idx])play(round[idx]);$("dk-in").focus()};
     $("dk-check").onclick=check;
     $("dk-next").onclick=next;
+    $("dk-retry").onclick=retry;
     $("dk-in").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();graded?next():check()}};
     $("dk-hint").onchange=function(){if(round[idx]&&!graded)$("dk-blanks").textContent=this.checked?blanks(round[idx]):""};
+    render();
   })();
   </script>
 </div>
