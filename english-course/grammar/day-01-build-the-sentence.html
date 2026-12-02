@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build the sentence</title>
+<style>
+/* BRAND FONTS: put the font files in /english-course/assets/fonts/ with these exact names (woff2, ttf or otf) */
+@import url("https://fonts.googleapis.com/css2?family=Schoolbell&display=swap");
+@font-face{font-family:"Hangyaboly";src:url("/english-course/assets/fonts/Hangyaboly.woff2") format("woff2"),url("/english-course/assets/fonts/Hangyaboly.ttf") format("truetype"),url("/english-course/assets/fonts/Hangyaboly.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Bobby Jones Soft";src:url("/english-course/assets/fonts/BobbyJonesSoft.woff2") format("woff2"),url("/english-course/assets/fonts/BobbyJonesSoft.ttf") format("truetype"),url("/english-course/assets/fonts/BobbyJonesSoft.otf") format("opentype");font-display:swap}
+body{margin:0;padding:12px;background:transparent}</style>
+</head>
+<body>
+<!-- BUILD THE SENTENCE: listen to a character, then tap the words in the right order.
+     Instructions can be switched between English and Spanish with the button at the top right.
+     Edit the ITEMS list near the bottom to add, remove or change sentences. -->
+<div id="bs">
+  <style>
+    #bs{--ink:#2a2a24;--mute:#6a5545;--bg:#f1dfd1;--line:#d2b9a3;--acc:#34631f;--ok:#2e8b57;--bad:#d23f3f;
+      max-width:560px;margin:0 auto;padding:20px;background:var(--bg);border:1px solid var(--line);
+      border-radius:12px;font-family:system-ui,sans-serif;color:var(--ink);box-sizing:border-box}
+    #bs *{box-sizing:border-box}
+    #bs [hidden]{display:none!important}
+    #bs .langbar{display:flex;justify-content:flex-end;margin:-6px 0 8px}
+    #bs button.lang{font-size:13px;padding:4px 12px;border-width:1px}
+    #bs .title{font:700 22px Georgia,serif;color:#9c5a26;margin:0 0 6px}
+    #bs .sub{font-size:15px;color:var(--mute);margin:0 0 14px;line-height:1.45}
+    #bs .prog{font-size:14px;color:var(--mute);margin:0 0 10px}
+    #bs .bar{height:6px;background:var(--line);border-radius:3px;margin:0 0 16px;overflow:hidden}
+    #bs .bar i{display:block;height:100%;width:0;background:#9c5a26;transition:width .3s}
+    #bs button{font:600 15px system-ui,sans-serif;padding:9px 20px;border-radius:999px;border:1.5px solid var(--acc);
+      background:#fff;color:var(--acc);cursor:pointer}
+    #bs button:hover:not(:disabled){background:var(--acc);color:#fff}
+    #bs button.main{background:var(--acc);color:#fff}
+    #bs button.main:hover:not(:disabled){background:#39813a}
+    #bs button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+    #bs button:disabled{opacity:.4;cursor:not-allowed}
+    #bs .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    #bs .row.left{justify-content:flex-start}
+    #bs .prompt{font:700 20px Georgia,serif;margin:0 0 10px}
+    #bs button.soft{font-weight:500;font-size:14px;padding:7px 14px;border-color:var(--line);color:var(--mute)}
+    #bs .sentence{font:italic 18px Georgia,serif;color:var(--mute);margin:12px 0 0}
+
+    #bs .answer{display:flex;flex-wrap:wrap;align-content:flex-start;gap:12px 8px;min-height:168px;margin:14px 0 8px;
+      background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 55px,var(--line) 55px,var(--line) 56px)}
+    #bs .answer.shake{animation:bsshake .35s}
+    @keyframes bsshake{25%{translate:-5px 0}75%{translate:5px 0}}
+    #bs .help{font-size:14px;color:var(--mute);text-align:center;margin:0 0 10px}
+    #bs .bank{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:44px;margin:0 0 6px}
+
+    #bs button.tile{height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+      color:var(--ink);font:600 18px system-ui,sans-serif;cursor:pointer}
+    #bs button.tile:hover:not(:disabled){background:#f8efe7;color:var(--ink);border-color:var(--acc)}
+    #bs button.tile:disabled{opacity:1;cursor:default}
+    #bs button.tile.ghost{background:#e3d6cc;border-color:#e3d6cc;color:transparent}
+    #bs button.tile.ok{border-color:var(--ok);background:#eaf6ef}
+    #bs button.tile.bad{border-color:var(--bad);background:#fbeaea}
+    #bs button.tile.shown{border-color:var(--acc);background:#f8efe7}
+    @media (prefers-reduced-motion:reduce){#bs .answer.shake{animation:none}}
+
+    #bs .status{font-size:15px;text-align:center;margin:8px 0 12px;min-height:22px;color:var(--mute)}
+    #bs .status.good{color:var(--ok);font-weight:600}
+    #bs .status.bad{color:var(--bad)}
+    #bs .final{text-align:center}
+    #bs .big{font:700 48px Georgia,serif;color:#9c5a26;margin:6px 0}
+  #bs .title,#bs .topic{font-family:"Hangyaboly",Georgia,serif;font-weight:400}
+#bs .big{font-family:"Bobby Jones Soft","Hangyaboly",Georgia,serif;font-weight:400}
+#bs .prompt,#bs .sentence{font-family:"Schoolbell","Comic Sans MS",cursive;font-style:normal;font-weight:400}
+  </style>
+
+  <div class="langbar"><button type="button" class="lang" id="bs-lang"></button></div>
+
+  <div id="bs-start">
+    <p class="title" data-i18n="title"></p>
+    <p class="sub" id="bs-intro"></p>
+    <div class="row"><button type="button" class="main" id="bs-go" data-i18n="start"></button></div>
+  </div>
+
+  <div id="bs-play" hidden>
+    <p class="prog" id="bs-prog" aria-live="polite"></p>
+    <div class="bar"><i id="bs-bar"></i></div>
+    <p class="prompt" id="bs-prompt"></p>
+    <div class="row left">
+      <button type="button" class="main" id="bs-listen"></button>
+      <button type="button" class="soft" id="bs-reveal"></button>
+    </div>
+    <p class="sentence" id="bs-sentence" lang="en" hidden></p>
+    <div class="answer" id="bs-answer" role="group"></div>
+    <p class="help" id="bs-help"></p>
+    <div class="bank" id="bs-bank" role="group"></div>
+    <p class="status" id="bs-status" aria-live="polite"></p>
+    <div class="row">
+      <button type="button" class="main" id="bs-check"></button>
+      <button type="button" id="bs-show" hidden></button>
+    </div>
+  </div>
+
+  <div id="bs-end" class="final" hidden>
+    <p class="title" data-i18n="endTitle"></p>
+    <p class="big" id="bs-score"></p>
+    <p class="sub" id="bs-endmsg"></p>
+    <div class="row"><button type="button" class="main" id="bs-again" data-i18n="again"></button></div>
+  </div>
+
+  <script>
+  (function(){
+    // ===== EDIT HERE =====
+    var ROUND_SIZE   = 8;     // sentences per round (the list below can be longer; each round picks this many)
+    var DEFAULT_LANG = "en";  // language of the instructions when the page opens: "en" or "es"
+    var AUDIO_BASE   = "/english-course/assets/day-01/audio/";   // folder with your recordings
+    var AUDIO_EXT    = ".m4a";                                    // used only when "file" has no extension of its own
+
+    // text:  the sentence. Each word (with its punctuation) becomes one tile.
+    // who:   the character who says it ("" = no name shown)
+    // file:  recording of the whole sentence ("" = browser voice). Include the extension if it differs from AUDIO_EXT
+    // extra: optional list of wrong words to mix in as distractors, e.g. ["he","she"]
+    var ITEMS=[
+      {text:"What is your name?",  who:"Noah",  file:"04-whats-your-name.mp3"},
+      {text:"My name is Noah.",    who:"Noah",  file:""},
+      {text:"I am Anna.",          who:"Anna",  file:"05-i-am-anna.m4a"},
+      {text:"My name is Emma.",    who:"Emma",  file:"06-my-name-is-emma.mp3"},
+      {text:"Nice to meet you.",   who:"Noah",  file:"07-nice-to-meet-you.m4a"},
+      {text:"Good morning!",       who:"Emma",  file:"03-good-morning.m4a"},
+      {text:"I am new here.",      who:"Pablo", file:""},
+      {text:"Welcome to New York.",who:"",      file:"09-welcome-to-new-york.m4a"}
+    ];
+
+    // Instructions in both languages. {n}, {i}, {x}, {who}, {s} and {w} are filled in by the page.
+    // The sentences themselves always stay in English.
+    var T={
+      en:{
+        langBtn:"Español", langLabel:"Cambiar a español",
+        title:"Build the sentence",
+        intro:"Listen to the sentence. Then tap the words in the right order to build it. Each round has {n} sentences.",
+        start:"Start", prog:"Sentence {i} of {n}",
+        promptWho:"{who} says:", promptNoWho:"Listen:",
+        listen:"Listen", reveal:"Show the sentence",
+        help:"Tap the words to move them. Tap a word in your sentence to take it back.",
+        answerArea:"Your sentence", bankArea:"Words", removeTile:"{w}, tap to remove",
+        check:"Check", next:"Next", seeScore:"See my score", showAnswer:"Show answer",
+        correct:"Correct!", wrong1:"Not quite. Red words are in the wrong place. Try again.",
+        wrong2:"Not quite. Change the red words, or press Show answer.",
+        answerIs:"The sentence is: {s}",
+        endTitle:"Round complete!", score:"{x} of {n}",
+        endAll:"You built every sentence on the first try. Great work!",
+        endSome:"That is how many you built on the first try. Try another round.",
+        again:"Another round"
+      },
+      es:{
+        langBtn:"English", langLabel:"Switch to English",
+        title:"Construye la oración",
+        intro:"Escucha la oración. Luego toca las palabras en el orden correcto para construirla. Cada ronda tiene {n} oraciones.",
+        start:"Comenzar", prog:"Oración {i} de {n}",
+        promptWho:"{who} dice:", promptNoWho:"Escucha:",
+        listen:"Escuchar", reveal:"Mostrar la oración",
+        help:"Toca las palabras para moverlas. Toca una palabra de tu oración para quitarla.",
+        answerArea:"Tu oración", bankArea:"Palabras", removeTile:"{w}, toca para quitar",
+        check:"Comprobar", next:"Siguiente", seeScore:"Ver mi puntaje", showAnswer:"Mostrar respuesta",
+        correct:"¡Correcto!", wrong1:"Casi. Las palabras en rojo están en el lugar equivocado. Inténtalo de nuevo.",
+        wrong2:"Casi. Cambia las palabras en rojo, o presiona Mostrar respuesta.",
+        answerIs:"La oración es: {s}",
+        endTitle:"¡Ronda completa!", score:"{x} de {n}",
+        endAll:"Construiste todas las oraciones al primer intento. ¡Buen trabajo!",
+        endSome:"Estas son las que construiste al primer intento. Prueba otra ronda.",
+        again:"Otra ronda"
+      }
+    };
+    // =====================
+
+    var $=function(i){return document.getElementById(i)};
+    var root=$("bs");
+    var lang=(DEFAULT_LANG==="es")?"es":"en";
+    try{var saved=localStorage.getItem("bs-lang");if(saved==="en"||saved==="es")lang=saved}catch(e){}
+
+    var round=[],idx=0,queue=[],own=0,audio=null,cur=null;
+
+    function t(k,v){
+      var s=(T[lang]&&T[lang][k])||T.en[k]||k;
+      if(v)for(var n in v)s=s.split("{"+n+"}").join(v[n]);
+      return s;
+    }
+    function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+    function draw(n){
+      var out=[],used={};
+      while(out.length<n&&out.length<ITEMS.length){
+        if(!queue.length)queue=shuffle(ITEMS.map(function(_,i){return i}));
+        var k=queue.shift();if(used[k])continue;used[k]=1;out.push(ITEMS[k]);
+      }
+      return shuffle(out);
+    }
+
+    function speak(text){
+      if(!("speechSynthesis" in window))return;
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=0.8;speechSynthesis.speak(u);
+    }
+    function stopSound(){
+      if(audio){audio.pause();audio=null}
+      if("speechSynthesis" in window)speechSynthesis.cancel();
+    }
+    function play(it){
+      stopSound();
+      if(it.file){
+        var done=false,fb=function(){if(!done){done=true;speak(it.text)}};
+        var src=AUDIO_BASE+it.file+(/\.[a-z0-9]+$/i.test(it.file)?"":AUDIO_EXT);
+        audio=new Audio(src);audio.onerror=fb;
+        var p=audio.play();if(p&&p.catch)p.catch(fb);return;
+      }
+      speak(it.text);
+    }
+    function show(id){["bs-start","bs-play","bs-end"].forEach(function(x){$(x).hidden=(x!==id)})}
+
+    // ---- one sentence ----
+    function newSentence(item){
+      var tokens=item.text.split(/\s+/).filter(Boolean);
+      var words=tokens.concat(item.extra||[]),order,tries=0;
+      do{order=shuffle(words.slice());tries++}
+      while(tries<12&&order.length>1&&order.join(" ")===tokens.join(" "));
+      return {item:item,tokens:tokens,bank:order.map(function(w){return {w:w,used:false}}),
+              answer:[],marks:[],tries:0,done:false,helped:false,revealed:false,
+              status:{key:"",vars:null,cls:""}};
+    }
+    function setStatus(key,cls,vars){cur.status={key:key||"",vars:vars||null,cls:cls||""};paintStatus()}
+
+    function paintStatus(){
+      var s=$("bs-status");
+      s.textContent=cur&&cur.status.key?t(cur.status.key,cur.status.vars):"";
+      s.className="status"+(cur&&cur.status.cls?" "+cur.status.cls:"");
+    }
+    function paintTiles(){
+      var ans=$("bs-answer"),bank=$("bs-bank");
+      ans.textContent="";bank.textContent="";
+      ans.setAttribute("aria-label",t("answerArea"));bank.setAttribute("aria-label",t("bankArea"));
+      cur.answer.forEach(function(bi,j){
+        var b=document.createElement("button");b.type="button";
+        b.className="tile"+(cur.marks[j]?" "+cur.marks[j]:"");
+        b.textContent=cur.bank[bi].w;b.setAttribute("lang","en");
+        b.setAttribute("aria-label",t("removeTile",{w:cur.bank[bi].w}));
+        b.disabled=cur.done;
+        b.onclick=function(){removeAt(j)};
+        ans.appendChild(b);
+      });
+      cur.bank.forEach(function(tile,i){
+        var b=document.createElement("button");b.type="button";
+        b.textContent=tile.w;b.setAttribute("lang","en");
+        if(tile.used){b.className="tile ghost";b.disabled=true;b.setAttribute("aria-hidden","true");b.tabIndex=-1}
+        else{b.className="tile";b.disabled=cur.done;b.onclick=function(){addTile(i)}}
+        bank.appendChild(b);
+      });
+    }
+    function paintControls(){
+      var last=idx===round.length-1;
+      var c=$("bs-check");
+      c.textContent=cur.done?t(last?"seeScore":"next"):t("check");
+      c.disabled=!cur.done&&cur.answer.length===0;
+      $("bs-show").textContent=t("showAnswer");
+      $("bs-show").hidden=cur.done||cur.tries<2;
+      var s=$("bs-sentence");
+      s.hidden=!(cur.revealed||cur.done);
+      s.textContent=cur.item.text;
+      $("bs-reveal").hidden=cur.revealed||cur.done;
+    }
+    function paintPrompt(){
+      var w=cur.item.who;
+      $("bs-prompt").textContent=w?t("promptWho",{who:w}):t("promptNoWho");
+      $("bs-prompt").setAttribute("lang",lang);
+    }
+    function paintAll(){
+      if(!cur)return;
+      $("bs-prog").textContent=t("prog",{i:idx+1,n:round.length});
+      $("bs-listen").textContent="▶ "+t("listen");
+      $("bs-reveal").textContent=t("reveal");
+      $("bs-help").textContent=t("help");
+      paintPrompt();paintTiles();paintControls();paintStatus();
+    }
+    function paintEnd(){
+      $("bs-score").textContent=t("score",{x:own,n:round.length});
+      $("bs-endmsg").textContent=own===round.length?t("endAll"):t("endSome");
+    }
+
+    function render(){
+      root.setAttribute("lang",lang);
+      $("bs-lang").textContent=t("langBtn");
+      $("bs-lang").setAttribute("aria-label",t("langLabel"));
+      $("bs-lang").setAttribute("lang",lang==="en"?"es":"en");
+      var els=root.querySelectorAll("[data-i18n]");
+      for(var i=0;i<els.length;i++)els[i].textContent=t(els[i].getAttribute("data-i18n"));
+      $("bs-intro").textContent=t("intro",{n:ROUND_SIZE});
+      paintAll();
+      if(!$("bs-end").hidden)paintEnd();
+    }
+
+    // ---- moving tiles ----
+    function clearMarks(){cur.marks=[];if(!cur.done)setStatus("")}
+    function addTile(i){
+      if(cur.done||cur.bank[i].used)return;
+      clearMarks();cur.bank[i].used=true;cur.answer.push(i);
+      paintTiles();paintControls();
+      var next=$("bs-bank").querySelector("button.tile:not(.ghost)");
+      (next||$("bs-check")).focus();
+    }
+    function removeAt(j){
+      if(cur.done)return;
+      clearMarks();
+      var bi=cur.answer.splice(j,1)[0];cur.bank[bi].used=false;
+      paintTiles();paintControls();
+    }
+
+    // ---- checking ----
+    function words(){return cur.answer.map(function(bi){return cur.bank[bi].w})}
+    function check(){
+      if(cur.done){next();return}
+      var w=words(),tok=cur.tokens;
+      var ok=w.length===tok.length&&w.every(function(x,i){return x===tok[i]});
+      if(ok){
+        if(cur.tries===0&&!cur.helped)own++;
+        cur.tries++;cur.done=true;cur.marks=w.map(function(){return "ok"});
+        setStatus("correct","good");paintTiles();paintControls();play(cur.item);
+        $("bs-check").focus();
+        return;
+      }
+      cur.tries++;
+      cur.marks=w.map(function(x,i){return x===tok[i]?"":"bad"});
+      setStatus(cur.tries>=2?"wrong2":"wrong1","bad");
+      var a=$("bs-answer");a.classList.remove("shake");void a.offsetWidth;a.classList.add("shake");
+      paintTiles();paintControls();
+    }
+    function showAnswer(){
+      cur.helped=true;cur.done=true;
+      cur.bank.forEach(function(x){x.used=false});cur.answer=[];
+      cur.tokens.forEach(function(w){
+        for(var i=0;i<cur.bank.length;i++){
+          if(!cur.bank[i].used&&cur.bank[i].w===w){cur.bank[i].used=true;cur.answer.push(i);break}
+        }
+      });
+      cur.marks=cur.answer.map(function(){return "shown"});
+      setStatus("answerIs","",{s:cur.item.text});
+      paintTiles();paintControls();play(cur.item);
+      $("bs-check").focus();
+    }
+
+    function startItem(){
+      stopSound();
+      cur=newSentence(round[idx]);
+      $("bs-bar").style.width=(idx/round.length*100)+"%";
+      paintAll();
+      play(cur.item);
+    }
+    function startRound(){round=draw(ROUND_SIZE);idx=0;own=0;show("bs-play");startItem()}
+    function next(){
+      if(idx<round.length-1){idx++;startItem();return}
+      stopSound();$("bs-bar").style.width="100%";show("bs-end");paintEnd();
+    }
+
+    $("bs-go").onclick=startRound;
+    $("bs-again").onclick=startRound;
+    $("bs-listen").onclick=function(){play(cur.item)};
+    $("bs-reveal").onclick=function(){cur.helped=true;cur.revealed=true;paintControls()};
+    $("bs-check").onclick=check;
+    $("bs-show").onclick=showAnswer;
+    $("bs-lang").onclick=function(){
+      lang=(lang==="en")?"es":"en";
+      try{localStorage.setItem("bs-lang",lang)}catch(e){}
+      render();
+    };
+
+    render();
+  })();
+  </script>
+</div>
+</body>
+</html>
