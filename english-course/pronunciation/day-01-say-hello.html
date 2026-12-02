@@ -8,8 +8,7 @@
 @font-face{font-family:"Hangyaboly";src:url("/english-course/assets/fonts/Hangyaboly.woff2") format("woff2"),url("/english-course/assets/fonts/Hangyaboly.ttf") format("truetype"),url("/english-course/assets/fonts/Hangyaboly.otf") format("opentype");font-display:swap}
 @font-face{font-family:"Bobby Jones Soft";src:url("/english-course/assets/fonts/BobbyJonesSoft.woff2") format("woff2"),url("/english-course/assets/fonts/BobbyJonesSoft.ttf") format("truetype"),url("/english-course/assets/fonts/BobbyJonesSoft.otf") format("opentype");font-display:swap}
 
-body{margin:0;padding:12px;background:transparent}     
-</style>
+body{margin:0;padding:12px;background:transparent}</style>
 </head><body>
 <!-- SAY IT WIDGET (multi-phrase): paste into a custom HTML/code block on your course platform.
      Edit the PHRASES list near the bottom to add, remove or change rows. -->
@@ -32,8 +31,12 @@ body{margin:0;padding:12px;background:transparent}
     #sayit button:disabled{opacity:.4;cursor:not-allowed}
     #sayit button.rec.on{background:var(--rec);border-color:var(--rec);color:#fff}
     #sayit .msg{font-size:13px;color:var(--mute);margin:8px 0 0;min-height:16px}
+  
+  #sayit .langbar{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+  #sayit button.lang{font-size:13px;padding:4px 12px;border-width:1px}
   </style>
-  <p class="title">Listen, then say it:</p>
+  <div class="langbar"><button type="button" class="lang" id="sayit-lang"></button></div>
+  <p class="title" data-i18n="title"></p>
   <div id="sayit-list"></div>
   <p class="msg" id="sayit-msg" aria-live="polite"></p>
 
@@ -42,37 +45,91 @@ body{margin:0;padding:12px;background:transparent}
     // ===== EDIT HERE =====
     // text: the phrase | note: small hint (optional) | audio: link to your MP3 (optional; browser voice if empty)
     var PHRASES=[
-      {text:"Hello!",               note:"Noah",  audio:"/english-course/assets/day-01/audio/01-hello.m4a"},
-      {text:"Hi Noah!",             note:"Anna",  audio:"/english-course/assets/day-01/audio/02-hi-noah.m4a"},
-      {text:"Good morning!",        note:"Emma",  audio:"/english-course/assets/day-01/audio/03-good-morning.m4a"},
-      {text:"What's your name?",    note:"Noah",  audio:"/english-course/assets/day-01/audio/04-whats-your-name.mp3"},
-      {text:"I am anna",            note:"Anna",  audio:"/english-course/assets/day-01/audio/05-i-am-anna.m4a"},
-      {text:"My name is Emma.",     note:"Emma",  audio:"/english-course/assets/day-01/audio/06-my-name-is-emma.mp3"},
-      {text:"Nice to meet you.",    note:"Noah",  audio:"/english-course/assets/day-01/audio/07-nice-to-meet-you.m4a"},
-      {text:"You too",              note:"Anna",  audio:"/english-course/assets/day-01/audio/08-you-too.mp3"},
-      {text:"Welcome to New York",  note:"Anna",  audio:"/english-course/assets/day-01/audio/09-welcome-to-new-york.m4a"},
-      {text:"Welcome to Coffee Talk", note:"Anna", audio:"/english-course/assets/day-01/audio/10-welcome-to-coffee-talk.m4a"}
+      {text:"Hello!",                     note:"Noah", audio:"/english-course/assets/day-01/audio/01-hello.m4a"},
+      {text:"Hi, Noah.",                  note:"Anna", audio:"/english-course/assets/day-01/audio/02-hi-noah.m4a"},
+      {text:"Good morning!",              note:"Emma", audio:"/english-course/assets/day-01/audio/03-good-morning.m4a"},
+      {text:"What's your name?",          note:"Noah", audio:"/english-course/assets/day-01/audio/04-whats-your-name.mp3"},
+      {text:"I am Anna.",                 note:"Anna", audio:"/english-course/assets/day-01/audio/05-i-am-anna.m4a"},
+      {text:"My name is Emma.",           note:"Emma", audio:"/english-course/assets/day-01/audio/06-my-name-is-emma.mp3"},
+      {text:"Nice to meet you.",          note:"Noah", audio:"/english-course/assets/day-01/audio/07-nice-to-meet-you.m4a"},
+      {text:"You too!",                   note:"Anna", audio:"/english-course/assets/day-01/audio/08-you-too.mp3"},
+      {text:"Welcome to New York.",       note:"Anna", audio:"/english-course/assets/day-01/audio/09-welcome-to-new-york.m4a"},
+      {text:"Welcome to Coffee Talk.",    note:"Anna", audio:"/english-course/assets/day-01/audio/10-welcome-to-coffee-talk.m4a"}
     ];
+
+    // Instructions in both languages. The phrases themselves always stay in English.
+    var T={
+      "en": {
+        "langBtn": "Español",
+        "langLabel": "Cambiar a español",
+        "title": "Listen, then say it:",
+        "listen": "Listen",
+        "record": "Record",
+        "recAgain": "Record again",
+        "stop": "Stop",
+        "play": "Play my voice",
+        "audioErr": "Audio could not be played.",
+        "noListen": "Listening is not supported in this browser.",
+        "noRec": "Recording is not supported in this browser. Try Chrome, Edge, Safari or Firefox.",
+        "noMic": "We can't use your microphone. Allow microphone access in your browser, then try again.",
+        "recording": "Recording... say it now."
+      },
+      "es": {
+        "langBtn": "English",
+        "langLabel": "Switch to English",
+        "title": "Escucha y luego dilo:",
+        "listen": "Escuchar",
+        "record": "Grabar",
+        "recAgain": "Grabar de nuevo",
+        "stop": "Detener",
+        "play": "Escuchar mi voz",
+        "audioErr": "No se pudo reproducir el audio.",
+        "noListen": "Este navegador no puede reproducir la voz.",
+        "noRec": "Este navegador no puede grabar. Prueba con Chrome, Edge, Safari o Firefox.",
+        "noMic": "No podemos usar tu micrófono. Permite el acceso al micrófono en tu navegador e inténtalo de nuevo.",
+        "recording": "Grabando... dilo ahora."
+      }
+    };
     // =====================
 
-    var list=document.getElementById("sayit-list"), msg=document.getElementById("sayit-msg"), active=null;
+    var DEFAULT_LANG = "en";  // language of the instructions when the page opens: "en" or "es"
+    var lang=(DEFAULT_LANG==="es")?"es":"en";
+    try{var savedLang=localStorage.getItem("sayit-lang");if(savedLang==="en"||savedLang==="es")lang=savedLang}catch(e){}
+    function tr(k,v){
+      var s=(T[lang]&&T[lang][k])||T.en[k]||k;
+      if(v)for(var n in v)s=s.split("{"+n+"}").join(v[n]);
+      return s;
+    }
+    function paintLang(){
+      document.getElementById("sayit").setAttribute("lang",lang);
+      var b=document.getElementById("sayit-lang");
+      b.textContent=tr("langBtn");b.setAttribute("aria-label",tr("langLabel"));b.setAttribute("lang",lang==="en"?"es":"en");
+      var els=document.getElementById("sayit").querySelectorAll("[data-i18n]");
+      for(var i=0;i<els.length;i++)els[i].textContent=tr(els[i].getAttribute("data-i18n"));
+    }
+
+    var list=document.getElementById("sayit-list"), msg=document.getElementById("sayit-msg"), active=null, msgKey="", painters=[];
+    function setMsg(k){msgKey=k;msg.textContent=k?tr(k):""}
+    function render(){paintLang();painters.forEach(function(f){f()});msg.textContent=msgKey?tr(msgKey):""}
 
     PHRASES.forEach(function(p){
       var row=document.createElement("div"); row.className="item";
       row.innerHTML='<div class="txt"><p class="ph"></p><p class="sub"></p></div>'+
-        '<div class="btns"><button type="button" class="ls">Listen</button>'+
-        '<button type="button" class="rec">Record</button>'+
-        '<button type="button" class="pl" disabled>Play my voice</button></div>';
+        '<div class="btns"><button type="button" class="ls"></button>'+
+        '<button type="button" class="rec"></button>'+
+        '<button type="button" class="pl" disabled></button></div>';
       row.querySelector(".ph").textContent=p.text;
       row.querySelector(".sub").textContent=p.note||"";
       list.appendChild(row);
 
       var ls=row.querySelector(".ls"), rec=row.querySelector(".rec"), pl=row.querySelector(".pl"),
-          chunks=[], mr=null, audio=null, stream=null;
+          chunks=[], mr=null, audio=null, stream=null, st="idle";
+      function paint(){ls.textContent=tr("listen");rec.textContent=tr(st==="on"?"stop":(st==="done"?"recAgain":"record"));pl.textContent=tr("play")}
+      painters.push(paint);paint();
 
       ls.onclick=function(){
-        if(p.audio){new Audio(p.audio).play().catch(function(){msg.textContent="Audio could not be played."});return}
-        if(!("speechSynthesis" in window)){msg.textContent="Listening is not supported in this browser.";return}
+        if(p.audio){new Audio(p.audio).play().catch(function(){setMsg("audioErr")});return}
+        if(!("speechSynthesis" in window)){setMsg("noListen");return}
         speechSynthesis.cancel();
         var u=new SpeechSynthesisUtterance(p.text.replace(/[!.]/g,""));
         u.lang="en-US";u.rate=0.8;speechSynthesis.speak(u);
@@ -81,23 +138,29 @@ body{margin:0;padding:12px;background:transparent}
       rec.onclick=async function(){
         if(mr&&mr.state==="recording"){mr.stop();return}
         if(active&&active.state==="recording")active.stop(); // one recording at a time
-        if(!navigator.mediaDevices||!window.MediaRecorder){msg.textContent="Recording is not supported in this browser. Try Chrome, Edge, Safari or Firefox.";return}
+        if(!navigator.mediaDevices||!window.MediaRecorder){setMsg("noRec");return}
         try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
-        catch(e){msg.textContent="We can't use your microphone. Allow microphone access in your browser, then try again.";return}
+        catch(e){setMsg("noMic");return}
         chunks=[];mr=new MediaRecorder(stream);active=mr;
         mr.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
         mr.onstop=function(){
           stream.getTracks().forEach(function(t){t.stop()});
           if(audio)URL.revokeObjectURL(audio.src);
           audio=new Audio(URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||"audio/webm"})));
-          rec.textContent="Record again";rec.classList.remove("on");pl.disabled=false;msg.textContent="";
+          st="done";paint();rec.classList.remove("on");pl.disabled=false;setMsg("");
         };
-        mr.start();rec.textContent="Stop";rec.classList.add("on");pl.disabled=true;msg.textContent="Recording... say it now.";
+        mr.start();st="on";paint();rec.classList.add("on");pl.disabled=true;setMsg("recording");
         setTimeout(function(){if(mr&&mr.state==="recording")mr.stop()},10000);
       };
 
       pl.onclick=function(){if(audio){audio.currentTime=0;audio.play()}};
     });
+    document.getElementById("sayit-lang").onclick=function(){
+      lang=(lang==="en")?"es":"en";
+      try{localStorage.setItem("sayit-lang",lang)}catch(e){}
+      render();
+    };
+    render();
   })();
   </script>
 </div>
