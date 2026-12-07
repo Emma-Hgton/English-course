@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read out Loud</title>
+<style>
+/* BRAND FONTS: put the font files in /english-course/assets/fonts/ with these exact names (woff2, ttf or otf) */
+@import url("https://fonts.googleapis.com/css2?family=Schoolbell&display=swap");
+@font-face{font-family:"Hangyaboly";src:url("/english-course/assets/fonts/Hangyaboly.woff2") format("woff2"),url("/english-course/assets/fonts/Hangyaboly.ttf") format("truetype"),url("/english-course/assets/fonts/Hangyaboly.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Bobby Jones Soft";src:url("/english-course/assets/fonts/BobbyJonesSoft.woff2") format("woff2"),url("/english-course/assets/fonts/BobbyJonesSoft.ttf") format("truetype"),url("/english-course/assets/fonts/BobbyJonesSoft.otf") format("opentype");font-display:swap}
+body{margin:0;padding:12px;background:transparent}</style>
+</head>
+<body>
+<!-- SPEAK IT WIDGET (example/test): read the phrase out loud, the browser writes what it heard, you get a score.
+     Works in browsers with speech recognition (Chrome, Edge, Safari). Edit the ITEMS list near the bottom. -->
+<div id="sp">
+  <style>
+    #sp{--ink:#2a2a24;--mute:#6a5545;--bg:#f1dfd1;--line:#d2b9a3;--acc:#34631f;--ok:#2e8b57;--bad:#d23f3f;--rec:#d23f3f;
+      max-width:560px;margin:0 auto;padding:20px;background:var(--bg);border:1px solid var(--line);
+      border-radius:12px;font-family:system-ui,sans-serif;color:var(--ink);box-sizing:border-box}
+    #sp *{box-sizing:border-box}
+    #sp [hidden]{display:none!important}
+    #sp .title{font:700 22px Georgia,serif;color:#9c5a26;margin:0 0 6px}
+    #sp .sub{font-size:15px;color:var(--mute);margin:0 0 14px;line-height:1.45}
+    #sp .note{font-size:13px;color:var(--mute);margin:12px 0 0;line-height:1.4}
+    #sp .prog{font-size:14px;color:var(--mute);margin:0 0 12px}
+    #sp .bar{height:6px;background:var(--line);border-radius:3px;margin:0 0 18px;overflow:hidden}
+    #sp .bar i{display:block;height:100%;width:0;background:#9c5a26;transition:width .3s}
+    #sp button{font:600 15px system-ui,sans-serif;padding:9px 20px;border-radius:999px;border:1.5px solid var(--acc);
+      background:#fff;color:var(--acc);cursor:pointer}
+    #sp button:hover:not(:disabled){background:var(--acc);color:#fff}
+    #sp button.main{background:var(--acc);color:#fff}
+    #sp button.main:hover:not(:disabled){background:#39813a}
+    #sp button.on{background:var(--rec);border-color:var(--rec);color:#fff}
+    #sp button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+    #sp button:disabled{opacity:.4;cursor:not-allowed}
+    #sp .phrase{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 6px;flex-wrap:wrap}
+    #sp .ph{font:700 28px/1.2 Georgia,serif;margin:0;text-align:center}
+    #sp .snd{font-size:20px;padding:6px 14px}
+    #sp .lab{font-size:14px;color:var(--mute);text-align:center;margin:14px 0 6px}
+    #sp .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    #sp .heard{min-height:52px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;
+      font-size:18px;margin:14px 0 0;text-align:center;color:var(--ink)}
+    #sp .heard.empty{color:var(--mute)}
+    #sp .status{font-size:14px;color:var(--mute);text-align:center;margin:8px 0 0;min-height:20px}
+    #sp .res{margin:12px 0 0;text-align:center}
+    #sp .score{font:700 34px Georgia,serif;margin:0}
+    #sp .score.good{color:var(--ok)} #sp .score.low{color:var(--bad)}
+    #sp .msg{font-size:15px;margin:4px 0 6px}
+    #sp .missed{font-size:14px;color:var(--mute);margin:0 0 10px}
+    #sp .final{text-align:center}
+    #sp .big{font:700 48px Georgia,serif;color:#9c5a26;margin:6px 0}
+  #sp .title,#sp .topic{font-family:"Hangyaboly",Georgia,serif;font-weight:400}
+#sp .big{font-family:"Bobby Jones Soft","Hangyaboly",Georgia,serif;font-weight:400}
+  </style>
+
+  <div id="sp-start">
+    <p class="title">Speak it</p>
+    <p class="sub" id="sp-intro"></p>
+    <div class="row"><button type="button" class="main" id="sp-go">Start</button></div>
+    <p class="note">Your voice is turned into text by your browser's speech service. In some browsers this is an online service.
+      This page does not save your voice or your text.</p>
+  </div>
+
+  <div id="sp-nosup" hidden>
+    <p class="title">Speak it</p>
+    <p class="sub">Your browser can't turn speech into text. Please try Chrome, Edge or Safari.</p>
+  </div>
+
+  <div id="sp-play" hidden>
+    <p class="prog" id="sp-prog" aria-live="polite"></p>
+    <div class="bar"><i id="sp-bar"></i></div>
+    <div class="phrase">
+      <p class="ph" id="sp-ph"></p>
+      <button type="button" class="snd" id="sp-listen" aria-label="Listen to the phrase" title="Listen">&#128265;</button>
+    </div>
+    <p class="lab">Say it out loud:</p>
+    <div class="row">
+      <button type="button" class="main" id="sp-mic">&#127908; Speak</button>
+      <button type="button" id="sp-skip">Skip</button>
+    </div>
+    <div class="heard empty" id="sp-heard" aria-live="polite">The computer will write what it hears here.</div>
+    <p class="status" id="sp-status" aria-live="polite"></p>
+    <div class="res" id="sp-res" hidden>
+      <p class="score" id="sp-score"></p>
+      <p class="msg" id="sp-msg"></p>
+      <p class="missed" id="sp-missed"></p>
+      <div class="row"><button type="button" class="main" id="sp-next">Next</button></div>
+    </div>
+  </div>
+
+  <div id="sp-end" class="final" hidden>
+    <p class="title">Round complete!</p>
+    <p class="big" id="sp-avg"></p>
+    <p class="sub" id="sp-endmsg"></p>
+    <div class="row"><button type="button" class="main" id="sp-again">Another round</button></div>
+  </div>
+
+  <script>
+  (function(){
+    // ===== EDIT HERE =====
+    var ROUND_SIZE = 8;     // phrases per round
+    var PASS_MARK  = 70;    // % needed for the green message (lower than dictation: recognition is not perfect)
+    var MAX_TRIES  = 3;     // tries per phrase before it moves on
+    var AUDIO_BASE = "/english-course/assets/day-01/audio/";
+    var AUDIO_EXT  = ".m4a";
+
+    // text: the phrase | file: recording name WITHOUT extension ("" = browser voice) | alt: other accepted wordings
+    var ITEMS=[
+      {text:"Hello!",                 file:"01-hello"},
+      {text:"Hi, Noah.",              file:""},
+      {text:"Good morning!",          file:""},
+      {text:"What's your name?",      file:""},
+      {text:"I am Anna.",             file:"", alt:["I'm Anna."]},
+      {text:"My name is Emma.",       file:""},
+      {text:"Nice to meet you.",      file:""},
+      {text:"You too!",               file:""},
+      {text:"Welcome to New York.",   file:""},
+      {text:"Welcome to Coffee Talk.",file:""},
+      {text:"New book",  file:"new-book"},  {text:"Old book",  file:"old-book"},
+      {text:"New car",   file:"new-car"},   {text:"Old car",   file:"old-car"},
+      {text:"New house", file:"new-house"}, {text:"Old house", file:"old-house"},
+      {text:"New key",   file:"new-key"},   {text:"Old key",   file:"old-key"},
+      {text:"New pen",   file:"new-pen"},   {text:"Old pen",   file:"old-pen"},
+      {text:"New phone", file:"new-phone"}, {text:"Old phone", file:"old-phone"},
+      {text:"New shoes", file:"new-shoes"}, {text:"Old shoes", file:"old-shoes"}
+    ];
+    // =====================
+
+    //#GRADE-START
+    function norm(s){
+      return String(s).toLowerCase().replace(/[‘’]/g,"'").replace(/'/g,"")
+        .replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(Boolean);
+    }
+    function lcsMarks(exp,typ){
+      var n=exp.length,m=typ.length,dp=[],i,j,ok=[];
+      for(i=0;i<=n;i++){dp[i]=[];for(j=0;j<=m;j++)dp[i][j]=0}
+      for(i=1;i<=n;i++)for(j=1;j<=m;j++)
+        dp[i][j]=exp[i-1]===typ[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+      for(i=0;i<n;i++)ok.push(false);
+      i=n;j=m;
+      while(i>0&&j>0){
+        if(exp[i-1]===typ[j-1]){ok[i-1]=true;i--;j--}
+        else if(dp[i-1][j]>=dp[i][j-1])i--;else j--;
+      }
+      return {ok:ok,hits:dp[n][m]};
+    }
+    function grade(expected,alts,typed){
+      var t=norm(typed),best=null;
+      [expected].concat(alts||[]).forEach(function(c){
+        var e=norm(c),r=lcsMarks(e,t),den=Math.max(e.length,t.length)||1,pct=Math.round(100*r.hits/den);
+        if(!best||pct>best.pct)best={pct:pct,words:e,ok:r.ok,cand:c};
+      });
+      return best;
+    }
+    //#GRADE-END
+
+    var $=function(i){return document.getElementById(i)};
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    var round=[],idx=0,scores=[],queue=[],best=0,tries=0,audio=null,rec=null,listening=false;
+
+    $("sp-intro").textContent="Read each phrase out loud. The computer writes what it heard and gives you a score. Each round has "+ROUND_SIZE+" phrases.";
+    if(!SR){$("sp-start").hidden=true;$("sp-nosup").hidden=false}
+
+    function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+    function draw(n){
+      var out=[],used={};
+      while(out.length<n&&out.length<ITEMS.length){
+        if(!queue.length)queue=shuffle(ITEMS.map(function(_,i){return i}));
+        var k=queue.shift();if(used[k])continue;used[k]=1;out.push(ITEMS[k]);
+      }
+      return shuffle(out);
+    }
+    function speak(text){
+      if(!("speechSynthesis" in window))return;
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=0.8;speechSynthesis.speak(u);
+    }
+    function stopSound(){
+      if(audio){audio.pause();audio=null}
+      if("speechSynthesis" in window)speechSynthesis.cancel();
+    }
+    function play(it){
+      stopSound();
+      if(it.file){
+        var done=false,fb=function(){if(!done){done=true;speak(it.text)}};
+        audio=new Audio(AUDIO_BASE+it.file+AUDIO_EXT);audio.onerror=fb;
+        var p=audio.play();if(p&&p.catch)p.catch(fb);return;
+      }
+      speak(it.text);
+    }
+    function show(id){["sp-start","sp-play","sp-end"].forEach(function(x){$(x).hidden=(x!==id)})}
+    function setHeard(text){
+      var h=$("sp-heard");
+      if(text){h.textContent=text;h.className="heard"}
+      else{h.textContent="The computer will write what it hears here.";h.className="heard empty"}
+    }
+
+    function startRound(){round=draw(ROUND_SIZE);idx=0;scores=[];show("sp-play");showPhrase()}
+    function showPhrase(){
+      var it=round[idx];best=0;tries=0;
+      if(rec&&listening){try{rec.abort()}catch(e){}}
+      $("sp-prog").textContent="Phrase "+(idx+1)+" of "+round.length;
+      $("sp-bar").style.width=(idx/round.length*100)+"%";
+      $("sp-ph").textContent=it.text;setHeard("");
+      $("sp-status").textContent="";$("sp-res").hidden=true;
+      $("sp-mic").hidden=false;$("sp-mic").disabled=false;$("sp-mic").className="main";
+      $("sp-mic").innerHTML="&#127908; Speak";$("sp-skip").hidden=false;
+      $("sp-next").textContent=(idx===round.length-1)?"See my score":"Next";
+    }
+
+    function evaluate(cands){
+      var it=round[idx],g=null;
+      cands.forEach(function(c){var r=grade(it.text,it.alt,c);if(!g||r.pct>g.pct)g=r});
+      tries++;if(g.pct>best)best=g.pct;
+      var sc=$("sp-score");sc.textContent=g.pct+"%";sc.className="score "+(g.pct>=PASS_MARK?"good":"low");
+      var miss=[];g.words.forEach(function(w,i){if(!g.ok[i])miss.push(w)});
+      $("sp-missed").textContent=miss.length?("Not heard: "+miss.join(", ")):"";
+      var pass=g.pct>=PASS_MARK,last=tries>=MAX_TRIES;
+      $("sp-msg").textContent=pass?(g.pct===100?"Perfect!":"Very good! The computer understood you."):
+        (last?"Good try. Listen again and keep practicing.":"Almost. Listen again and try once more.");
+      $("sp-res").hidden=false;
+      var done=pass||last;
+      $("sp-next").hidden=!done;
+      if(done){$("sp-mic").hidden=true;$("sp-skip").hidden=true;$("sp-next").focus()}
+      else{$("sp-mic").innerHTML="&#127908; Try again"}
+    }
+
+    function listen(){
+      if(listening){try{rec.stop()}catch(e){}return}
+      stopSound();
+      rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.maxAlternatives=3;rec.continuous=false;
+      var cands=[],gotErr="",text="";
+      rec.onstart=function(){
+        listening=true;$("sp-mic").className="on";$("sp-mic").innerHTML="&#9632; Stop";
+        $("sp-status").textContent="Listening... say the phrase now.";setHeard("");$("sp-res").hidden=true;
+      };
+      rec.onresult=function(e){
+        text="";for(var i=0;i<e.results.length;i++)text+=(i?" ":"")+e.results[i][0].transcript;
+        setHeard(text);
+        var last=e.results[e.results.length-1];
+        if(last.isFinal){
+          var base="";for(var i2=0;i2<e.results.length-1;i2++)base+=e.results[i2][0].transcript+" ";
+          cands=[];for(var k=0;k<last.length;k++)cands.push(base+last[k].transcript);
+        }
+      };
+      rec.onerror=function(e){
+        gotErr=e.error||"error";
+        var m={"not-allowed":"We can't use your microphone. Allow microphone access in your browser, then try again.",
+          "service-not-allowed":"We can't use your microphone. Allow microphone access in your browser, then try again.",
+          "no-speech":"We didn't hear you. Try again, a little louder.",
+          "audio-capture":"We can't find a microphone.",
+          "network":"Speech recognition needs an internet connection."};
+        if(gotErr!=="aborted")$("sp-status").textContent=m[gotErr]||"Something went wrong. Please try again.";
+      };
+      rec.onend=function(){
+        listening=false;$("sp-mic").className="main";$("sp-mic").innerHTML="&#127908; "+(tries?"Try again":"Speak");
+        if(gotErr)return;
+        if(!cands.length&&text)cands=[text];
+        if(cands.length){$("sp-status").textContent="";evaluate(cands)}
+        else $("sp-status").textContent="We didn't hear you. Try again, a little louder.";
+      };
+      try{rec.start()}catch(e){$("sp-status").textContent="Please try again."}
+    }
+
+    function next(){
+      scores.push(best);
+      if(idx<round.length-1){idx++;showPhrase();return}
+      var avg=Math.round(scores.reduce(function(a,b){return a+b},0)/scores.length);
+      $("sp-avg").textContent=avg+"%";
+      $("sp-endmsg").textContent=avg>=PASS_MARK?"Great work! Try another round with different phrases.":"Good practice. Try another round, you will improve.";
+      $("sp-bar").style.width="100%";show("sp-end");
+    }
+
+    $("sp-go").onclick=startRound;
+    $("sp-again").onclick=startRound;
+    $("sp-listen").onclick=function(){play(round[idx])};
+    $("sp-mic").onclick=listen;
+    $("sp-skip").onclick=function(){if(rec&&listening){try{rec.abort()}catch(e){}}next()};
+    $("sp-next").onclick=next;
+  })();
+  </script>
+</div> 
+</body>
+</html>
