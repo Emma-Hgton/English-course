@@ -1,0 +1,35 @@
+{
+  "title": "Module 1 - Say hello!",
+  "audioFolder": "/english-course/assets/day-01/audio/",
+  "imageFolder": "/english-course/assets/day-01/images/",
+
+  "phrases": [
+    {"text": "Hello!",                  "es": "¡Hola!",                    "who": "Noah", "audio": "01-hello.m4a"},
+    {"text": "Hi, Noah.",               "es": "Hola, Noah.",               "who": "Anna", "audio": "02-hi-noah.m4a"},
+    {"text": "Good morning!",           "es": "¡Buenos días!",             "who": "Emma", "audio": "03-good-morning.m4a",          "build": true},
+    {"text": "What's your name?",       "es": "¿Cómo te llamas?",          "who": "Noah", "audio": "04-whats-your-name.mp3",       "build": true},
+    {"text": "I am Anna.",              "es": "Soy Anna.",                 "who": "Anna", "audio": "05-i-am-anna.m4a",             "build": true, "alt": ["I'm Anna."]},
+    {"text": "My name is Emma.",        "es": "Me llamo Emma.",            "who": "Emma", "audio": "06-my-name-is-emma.mp3",       "build": true},
+    {"text": "Nice to meet you.",       "es": "Mucho gusto.",              "who": "Noah", "audio": "07-nice-to-meet-you.m4a",      "build": true},
+    {"text": "You too!",                "es": "¡Igualmente!",              "who": "Anna", "audio": "08-you-too.mp3"},
+    {"text": "Welcome to New York.",    "es": "Bienvenido a Nueva York.",  "who": "Anna", "audio": "09-welcome-to-new-york.m4a",   "build": true},
+    {"text": "Welcome to Coffee Talk.", "es": "Bienvenido a Coffee Talk.", "who": "Anna", "audio": "10-welcome-to-coffee-talk.m4a","build": true}
+  ],
+
+  "words": [
+    {"word": "New house", "es": "casa nueva",      "group": "house", "image": "new-house.png", "audio": "new-house.mp3", "emoji": "🏠"},
+    {"word": "Old house", "es": "casa vieja",      "group": "house", "image": "old-house.png", "audio": "old-house.mp3", "emoji": "🏚️"},
+    {"word": "New phone", "es": "teléfono nuevo",  "group": "phone", "image": "new-phone.png", "audio": "new-phone.mp3", "emoji": "📱"},
+    {"word": "Old phone", "es": "teléfono viejo",  "group": "phone", "image": "old-phone.png", "audio": "old-phone.mp3", "emoji": "☎️"},
+    {"word": "New shoes", "es": "zapatos nuevos",  "group": "shoes", "image": "new-shoes.png", "audio": "new-shoes.mp3", "emoji": "👟"},
+    {"word": "Old shoes", "es": "zapatos viejos",  "group": "shoes", "image": "old-shoes.png", "audio": "old-shoes.mp3", "emoji": "🥾"},
+    {"word": "New car",   "es": "auto nuevo",      "group": "car",   "image": "new-car.png",   "audio": "new-car.mp3",   "emoji": "🚗"},
+    {"word": "Old car",   "es": "auto viejo",      "group": "car",   "image": "old-car.png",   "audio": "old-car.mp3",   "emoji": "🚙"},
+    {"word": "New key",   "es": "llave nueva",     "group": "key",   "image": "new-key.png",   "audio": "new-key.mp3",   "emoji": "🔑"},
+    {"word": "Old key",   "es": "llave vieja",     "group": "key",   "image": "old-key.png",   "audio": "old-key.mp3",   "emoji": "🗝️"},
+    {"word": "New book",  "es": "libro nuevo",     "group": "book",  "image": "new-book.png",  "audio": "new-book.mp3",  "emoji": "📗"},
+    {"word": "Old book",  "es": "libro viejo",     "group": "book",  "image": "old-book.png",  "audio": "old-book.mp3",  "emoji": "📖"},
+    {"word": "New pen",   "es": "bolígrafo nuevo", "group": "pen",   "image": "new-pen.png",   "audio": "new-pen.mp3",   "emoji": "🖊️"},
+    {"word": "Old pen",   "es": "bolígrafo viejo", "group": "pen",   "image": "old-pen.png",   "audio": "old-pen.mp3",   "emoji": "🖋️"}
+  ]
+}

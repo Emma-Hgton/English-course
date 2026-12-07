@@ -1,0 +1,33 @@
+{
+  "_note": "DRAFT. Fill in the audio and image file names, then upload the files. The activities already work with the computer voice where there is no audio. Cards with no picture are skipped in Flashcards and the Memory game until you add an image (or an emoji).",
+  "title": "Module 2 - Family and pronouns",
+  "audioFolder": "/english-course/assets/module-02/audio/",
+  "imageFolder": "/english-course/assets/module-02/images/",
+
+  "phrases": [
+    {"text": "I",    "es": "Yo",            "who": "", "audio": ""},
+    {"text": "You",  "es": "Tú / Usted",    "who": "", "audio": ""},
+    {"text": "He",   "es": "Él",            "who": "", "audio": ""},
+    {"text": "She",  "es": "Ella",          "who": "", "audio": ""},
+    {"text": "It",   "es": "Ello / Eso",    "who": "", "audio": ""},
+    {"text": "We",   "es": "Nosotros",      "who": "", "audio": ""},
+    {"text": "They", "es": "Ellos",         "who": "", "audio": ""}
+  ],
+
+  "words": [
+    {"word": "Sister",        "es": "hermana",  "group": "",         "image": "", "audio": "", "emoji": ""},
+    {"word": "Brother",       "es": "hermano",  "group": "",         "image": "", "audio": "", "emoji": ""},
+    {"word": "Mom",           "es": "mamá",     "group": "mom",      "image": "", "audio": "", "emoji": ""},
+    {"word": "Mother",        "es": "madre",    "group": "mom",      "image": "", "audio": "", "emoji": ""},
+    {"word": "Dad",           "es": "papá",     "group": "dad",      "image": "", "audio": "", "emoji": ""},
+    {"word": "Father",        "es": "padre",    "group": "dad",      "image": "", "audio": "", "emoji": ""},
+    {"word": "Grandma",       "es": "abuela",   "group": "grandma",  "image": "", "audio": "", "emoji": ""},
+    {"word": "Grandmother",   "es": "abuela",   "group": "grandma",  "image": "", "audio": "", "emoji": ""},
+    {"word": "Grandpa",       "es": "abuelo",   "group": "grandpa",  "image": "", "audio": "", "emoji": ""},
+    {"word": "Grandfather",   "es": "abuelo",   "group": "grandpa",  "image": "", "audio": "", "emoji": ""},
+    {"word": "Grandparents",  "es": "abuelos",  "group": "",         "image": "", "audio": "", "emoji": ""},
+    {"word": "Parents",       "es": "padres",   "group": "",         "image": "", "audio": "", "emoji": ""},
+    {"word": "Siblings",      "es": "hermanos", "group": "",         "image": "", "audio": "", "emoji": ""},
+    {"word": "Friends",       "es": "amigos",   "group": "",         "image": "", "audio": "", "emoji": ""}
+  ]
+}

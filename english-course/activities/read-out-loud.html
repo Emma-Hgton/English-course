@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read out loud</title>
+<style>
+/* BRAND FONTS: put the font files in /english-course/assets/fonts/ with these exact names (woff2, ttf or otf) */
+@import url("https://fonts.googleapis.com/css2?family=Schoolbell&display=swap");
+@font-face{font-family:"Hangyaboly";src:url("/english-course/assets/fonts/Hangyaboly.woff2") format("woff2"),url("/english-course/assets/fonts/Hangyaboly.ttf") format("truetype"),url("/english-course/assets/fonts/Hangyaboly.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Bobby Jones Soft";src:url("/english-course/assets/fonts/BobbyJonesSoft.woff2") format("woff2"),url("/english-course/assets/fonts/BobbyJonesSoft.ttf") format("truetype"),url("/english-course/assets/fonts/BobbyJonesSoft.otf") format("opentype");font-display:swap}
+body{margin:0;padding:12px;background:transparent}</style>
+</head>
+<body>
+<!-- READ OUT LOUD: read the phrase out loud, the browser writes what it heard, you get a score.
+     Works in browsers with speech recognition (Chrome, Edge, Safari).
+     The content comes from the module data files (see HOW-TO-EDIT.md). -->
+<div id="sp">
+<style>
+    #sp{--ink:#2a2a24;--mute:#6a5545;--bg:#f1dfd1;--line:#d2b9a3;--acc:#34631f;--ok:#2e8b57;--bad:#d23f3f;--rec:#d23f3f;
+      max-width:560px;margin:0 auto;padding:20px;background:var(--bg);border:1px solid var(--line);
+      border-radius:12px;font-family:system-ui,sans-serif;color:var(--ink);box-sizing:border-box}
+    #sp *{box-sizing:border-box}
+    #sp [hidden]{display:none!important}
+    #sp .langbar{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+    #sp button.lang{font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--acc);
+      background:#fff;color:var(--acc);cursor:pointer}
+    #sp button.lang:hover{background:var(--acc);color:#fff}
+    #sp .title{font:700 22px Georgia,serif;color:#9c5a26;margin:0 0 6px}
+    #sp .sub{font-size:15px;color:var(--mute);margin:0 0 14px;line-height:1.45}
+    #sp .note{font-size:13px;color:var(--mute);margin:12px 0 0;line-height:1.4}
+    #sp .prog{font-size:14px;color:var(--mute);margin:0 0 12px}
+    #sp .bar{height:6px;background:var(--line);border-radius:3px;margin:0 0 18px;overflow:hidden}
+    #sp .bar i{display:block;height:100%;width:0;background:#9c5a26;transition:width .3s}
+    #sp button{font:600 15px system-ui,sans-serif;padding:9px 20px;border-radius:999px;border:1.5px solid var(--acc);
+      background:#fff;color:var(--acc);cursor:pointer}
+    #sp button:hover:not(:disabled){background:var(--acc);color:#fff}
+    #sp button.main{background:var(--acc);color:#fff}
+    #sp button.main:hover:not(:disabled){background:#39813a}
+    #sp button.on{background:var(--rec);border-color:var(--rec);color:#fff}
+    #sp button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+    #sp button:disabled{opacity:.4;cursor:not-allowed}
+    #sp .phrase{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 6px;flex-wrap:wrap}
+    #sp .ph{font:700 28px/1.2 Georgia,serif;margin:0;text-align:center}
+    #sp .snd{font-size:20px;padding:6px 14px}
+    #sp .lab{font-size:14px;color:var(--mute);text-align:center;margin:14px 0 6px}
+    #sp .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    #sp .heard{min-height:52px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;
+      font-size:18px;margin:14px 0 0;text-align:center;color:var(--ink)}
+    #sp .heard.empty{color:var(--mute)}
+    #sp .status{font-size:14px;color:var(--mute);text-align:center;margin:8px 0 0;min-height:20px}
+    #sp .res{margin:12px 0 0;text-align:center}
+    #sp .score{font:700 34px Georgia,serif;margin:0}
+    #sp .score.good{color:var(--ok)} #sp .score.low{color:var(--bad)}
+    #sp .msg{font-size:15px;margin:4px 0 6px}
+    #sp .missed{font-size:14px;color:var(--mute);margin:0 0 10px}
+    #sp .final{text-align:center}
+    #sp .big{font:700 48px Georgia,serif;color:#9c5a26;margin:6px 0}
+  #sp .title,#sp .topic{font-family:"Hangyaboly",Georgia,serif;font-weight:400}
+#sp .big{font-family:"Bobby Jones Soft","Hangyaboly",Georgia,serif;font-weight:400}
+  </style>
+
+  <div class="langbar"><button type="button" class="lang" id="sp-lang"></button></div>
+
+  <div id="sp-start">
+    <p class="title" data-i18n="title"></p>
+    <p class="sub" id="sp-intro"></p>
+    <div class="row"><button type="button" class="main" id="sp-go" data-i18n="start"></button></div>
+    <p class="note" data-i18n="privacy"></p>
+  </div>
+
+  <div id="sp-nosup" hidden>
+    <p class="title" data-i18n="title"></p>
+    <p class="sub" data-i18n="noSup"></p>
+  </div>
+
+  <div id="sp-play" hidden>
+    <p class="prog" id="sp-prog" aria-live="polite"></p>
+    <div class="bar"><i id="sp-bar"></i></div>
+    <div class="phrase">
+      <p class="ph" id="sp-ph" lang="en"></p>
+      <button type="button" class="snd" id="sp-listen">&#128265;</button>
+    </div>
+    <p class="lab" data-i18n="lab"></p>
+    <div class="row">
+      <button type="button" class="main" id="sp-mic"></button>
+      <button type="button" id="sp-skip" data-i18n="skip"></button>
+    </div>
+    <div class="heard empty" id="sp-heard" aria-live="polite"></div>
+    <p class="status" id="sp-status" aria-live="polite"></p>
+    <div class="res" id="sp-res" hidden>
+      <p class="score" id="sp-score"></p>
+      <p class="msg" id="sp-msg"></p>
+      <p class="missed" id="sp-missed"></p>
+      <div class="row"><button type="button" class="main" id="sp-next"></button></div>
+    </div>
+  </div>
+
+  <div id="sp-end" class="final" hidden>
+    <p class="title" data-i18n="endTitle"></p>
+    <p class="big" id="sp-avg"></p>
+    <p class="sub" id="sp-endmsg"></p>
+    <div class="row"><button type="button" class="main" id="sp-again" data-i18n="again"></button></div>
+  </div>
+
+  <script src="common.js"></script>
+  <script>
+  EC.ready(function(D){
+    // ===== SETTINGS =====
+    var ROUND_SIZE = D.count||8;  // phrases per round (change with &count= in the link)
+    var PASS_MARK  = 70;    // % needed for the green message (lower than dictation: recognition is not perfect)
+    var MAX_TRIES  = 3;     // tries per phrase before it moves on
+    var AUDIO_BASE = "";    // the module data file gives the full audio links
+    var AUDIO_EXT  = ".mp3";
+    var DEFAULT_LANG = D.defaultLang;  // set in course.json
+
+    // The phrases and words come from the module data file. Add &only=phrases or &only=words to the link to use just one kind.
+    var ITEMS=D.pool("all").map(function(p){return {text:p.text,file:p.src,alt:p.alt}});
+    if(!ITEMS.length){D.empty("This module has no phrases or words yet.");return}
+
+    // Instructions in both languages. The phrases themselves always stay in English.
+    var T={
+      "en": {
+        "langBtn": "Español",
+        "langLabel": "Cambiar a español",
+        "title": "Read out loud",
+        "intro": "Read each phrase out loud. The computer writes what it heard and gives you a score. Each round has {n} phrases.",
+        "start": "Start",
+        "privacy": "Your voice is turned into text by your browser's speech service. In some browsers this is an online service. This page does not save your voice or your text.",
+        "noSup": "Your browser can't turn speech into text. Please try Chrome, Edge or Safari.",
+        "prog": "Phrase {i} of {n}",
+        "listen": "Listen",
+        "lab": "Say it out loud:",
+        "speak": "Speak",
+        "tryAgain": "Try again",
+        "stop": "Stop",
+        "skip": "Skip",
+        "heardEmpty": "The computer will write what it hears here.",
+        "listening": "Listening... say the phrase now.",
+        "notHeard": "Not heard: ",
+        "perfect": "Perfect!",
+        "good": "Very good! The computer understood you.",
+        "goodTry": "Good try. Listen again and keep practicing.",
+        "almost": "Almost. Listen again and try once more.",
+        "next": "Next",
+        "seeScore": "See my score",
+        "errMic": "We can't use your microphone. Allow microphone access in your browser, then try again.",
+        "errNoSpeech": "We didn't hear you. Try again, a little louder.",
+        "errNoMic": "We can't find a microphone.",
+        "errNetwork": "Speech recognition needs an internet connection.",
+        "errGeneric": "Something went wrong. Please try again.",
+        "errRetry": "Please try again.",
+        "endTitle": "Round complete!",
+        "endGood": "Great work! Try another round with different phrases.",
+        "endLow": "Good practice. Try another round, you will improve.",
+        "again": "Another round"
+      },
+      "es": {
+        "langBtn": "English",
+        "langLabel": "Switch to English",
+        "title": "Lee en voz alta",
+        "intro": "Lee cada frase en voz alta. La computadora escribe lo que oyó y te da un puntaje. Cada ronda tiene {n} frases.",
+        "start": "Comenzar",
+        "privacy": "Tu navegador convierte tu voz en texto con su servicio de reconocimiento de voz. En algunos navegadores es un servicio en línea. Esta página no guarda tu voz ni tu texto.",
+        "noSup": "Tu navegador no puede convertir la voz en texto. Prueba con Chrome, Edge o Safari.",
+        "prog": "Frase {i} de {n}",
+        "listen": "Escuchar",
+        "lab": "Dila en voz alta:",
+        "speak": "Hablar",
+        "tryAgain": "Intentar de nuevo",
+        "stop": "Detener",
+        "skip": "Omitir",
+        "heardEmpty": "Aquí aparecerá lo que la computadora escuche.",
+        "listening": "Escuchando... di la frase ahora.",
+        "notHeard": "No se oyó: ",
+        "perfect": "¡Perfecto!",
+        "good": "¡Muy bien! La computadora te entendió.",
+        "goodTry": "Buen intento. Escucha otra vez y sigue practicando.",
+        "almost": "Casi. Escucha otra vez e inténtalo una vez más.",
+        "next": "Siguiente",
+        "seeScore": "Ver mi puntaje",
+        "errMic": "No podemos usar tu micrófono. Permite el acceso al micrófono en tu navegador e inténtalo de nuevo.",
+        "errNoSpeech": "No te escuchamos. Inténtalo de nuevo, un poco más fuerte.",
+        "errNoMic": "No encontramos un micrófono.",
+        "errNetwork": "El reconocimiento de voz necesita conexión a internet.",
+        "errGeneric": "Algo salió mal. Inténtalo de nuevo.",
+        "errRetry": "Inténtalo de nuevo.",
+        "endTitle": "¡Ronda completa!",
+        "endGood": "¡Buen trabajo! Prueba otra ronda con frases diferentes.",
+        "endLow": "Buena práctica. Prueba otra ronda y mejorarás.",
+        "again": "Otra ronda"
+      }
+    };
+    // =====================
+
+    //#GRADE-START
+    function norm(s){
+      return String(s).toLowerCase().replace(/[‘’]/g,"'").replace(/'/g,"")
+        .replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(Boolean);
+    }
+    function lcsMarks(exp,typ){
+      var n=exp.length,m=typ.length,dp=[],i,j,ok=[];
+      for(i=0;i<=n;i++){dp[i]=[];for(j=0;j<=m;j++)dp[i][j]=0}
+      for(i=1;i<=n;i++)for(j=1;j<=m;j++)
+        dp[i][j]=exp[i-1]===typ[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+      for(i=0;i<n;i++)ok.push(false);
+      i=n;j=m;
+      while(i>0&&j>0){
+        if(exp[i-1]===typ[j-1]){ok[i-1]=true;i--;j--}
+        else if(dp[i-1][j]>=dp[i][j-1])i--;else j--;
+      }
+      return {ok:ok,hits:dp[n][m]};
+    }
+    function grade(expected,alts,typed){
+      var t=norm(typed),best=null;
+      [expected].concat(alts||[]).forEach(function(c){
+        var e=norm(c),r=lcsMarks(e,t),den=Math.max(e.length,t.length)||1,pct=Math.round(100*r.hits/den);
+        if(!best||pct>best.pct)best={pct:pct,words:e,ok:r.ok,cand:c};
+      });
+      return best;
+    }
+    //#GRADE-END
+
+    var $=function(i){return document.getElementById(i)};
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    var round=[],idx=0,scores=[],queue=[],best=0,tries=0,audio=null,rec=null,listening=false;
+    var lang=(DEFAULT_LANG==="es")?"es":"en";
+    lang=D.initLang(lang);
+    var statusKey="",heardText="",res=null,endAvg=null,screen="sp-start";
+
+    function tr(k,v){
+      var s=(T[lang]&&T[lang][k])||T.en[k]||k;
+      if(v)for(var n in v)s=s.split("{"+n+"}").join(v[n]);
+      return s;
+    }
+    if(!SR){$("sp-start").hidden=true;$("sp-nosup").hidden=false}
+
+    function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+    function draw(n){
+      var out=[],used={};
+      while(out.length<n&&out.length<ITEMS.length){
+        if(!queue.length)queue=shuffle(ITEMS.map(function(_,i){return i}));
+        var k=queue.shift();if(used[k])continue;used[k]=1;out.push(ITEMS[k]);
+      }
+      return shuffle(out);
+    }
+    function speak(text){
+      if(!("speechSynthesis" in window))return;
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=0.8;speechSynthesis.speak(u);
+    }
+    function stopSound(){
+      if(audio){audio.pause();audio=null}
+      if("speechSynthesis" in window)speechSynthesis.cancel();
+    }
+    function play(it){
+      stopSound();
+      if(it.file){
+        var done=false,fb=function(){if(!done){done=true;speak(it.text)}};
+        audio=new Audio(AUDIO_BASE+it.file+(/\.[a-z0-9]+$/i.test(it.file)?"":AUDIO_EXT));audio.onerror=fb;
+        var p=audio.play();if(p&&p.catch)p.catch(fb);return;
+      }
+      speak(it.text);
+    }
+    function show(id){screen=id;["sp-start","sp-play","sp-end"].forEach(function(x){$(x).hidden=(x!==id)})}
+
+    // ---- painting (everything that shows words is repainted when the language changes) ----
+    function paintProg(){if(round.length)$("sp-prog").textContent=tr("prog",{i:idx+1,n:round.length})}
+    function paintNext(){if(round.length)$("sp-next").textContent=tr(idx===round.length-1?"seeScore":"next")}
+    function paintMic(){
+      $("sp-mic").textContent=listening?"\u25A0 "+tr("stop"):"\uD83C\uDFA4 "+tr(tries?"tryAgain":"speak");
+    }
+    function paintHeard(){
+      var h=$("sp-heard");
+      if(heardText){h.textContent=heardText;h.className="heard"}
+      else{h.textContent=tr("heardEmpty");h.className="heard empty"}
+    }
+    function paintStatus(){$("sp-status").textContent=statusKey?tr(statusKey):""}
+    function paintRes(){
+      if(!res)return;
+      $("sp-msg").textContent=tr(res.msg);
+      $("sp-missed").textContent=res.miss.length?(tr("notHeard")+res.miss.join(", ")):"";
+    }
+    function paintEnd(){if(endAvg!==null)$("sp-endmsg").textContent=endAvg>=PASS_MARK?tr("endGood"):tr("endLow")}
+    function setStatus(k){statusKey=k;paintStatus()}
+    function setHeard(t){heardText=t;paintHeard()}
+
+    function render(){
+      $("sp").setAttribute("lang",lang);
+      var b=$("sp-lang");b.textContent=tr("langBtn");b.setAttribute("aria-label",tr("langLabel"));b.setAttribute("lang",lang==="en"?"es":"en");
+      var els=$("sp").querySelectorAll("[data-i18n]");
+      for(var i=0;i<els.length;i++)els[i].textContent=tr(els[i].getAttribute("data-i18n"));
+      $("sp-intro").textContent=tr("intro",{n:ROUND_SIZE});
+      $("sp-listen").setAttribute("aria-label",tr("listen"));$("sp-listen").title=tr("listen");
+      paintProg();paintNext();paintMic();paintHeard();paintStatus();paintRes();paintEnd();
+    }
+
+    function startRound(){round=draw(ROUND_SIZE);idx=0;scores=[];res=null;endAvg=null;show("sp-play");showPhrase()}
+    function showPhrase(){
+      var it=round[idx];best=0;tries=0;res=null;
+      if(rec&&listening){try{rec.abort()}catch(e){}}
+      listening=false;
+      $("sp-bar").style.width=(idx/round.length*100)+"%";
+      $("sp-ph").textContent=it.text;setHeard("");setStatus("");$("sp-res").hidden=true;
+      $("sp-mic").hidden=false;$("sp-mic").disabled=false;$("sp-mic").className="main";$("sp-skip").hidden=false;
+      paintProg();paintMic();paintNext();
+    }
+
+    function evaluate(cands){
+      var it=round[idx],g=null;
+      cands.forEach(function(c){var r=grade(it.text,it.alt,c);if(!g||r.pct>g.pct)g=r});
+      tries++;if(g.pct>best)best=g.pct;
+      var sc=$("sp-score");sc.textContent=g.pct+"%";sc.className="score "+(g.pct>=PASS_MARK?"good":"low");
+      var miss=[];g.words.forEach(function(w,i){if(!g.ok[i])miss.push(w)});
+      var pass=g.pct>=PASS_MARK,last=tries>=MAX_TRIES;
+      res={miss:miss,msg:pass?(g.pct===100?"perfect":"good"):(last?"goodTry":"almost")};
+      paintRes();
+      $("sp-res").hidden=false;
+      var done=pass||last;
+      $("sp-next").hidden=!done;
+      if(done){$("sp-mic").hidden=true;$("sp-skip").hidden=true;$("sp-next").focus()}
+      else paintMic();
+    }
+
+    function listen(){
+      if(listening){try{rec.stop()}catch(e){}return}
+      stopSound();
+      rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.maxAlternatives=3;rec.continuous=false;
+      var cands=[],gotErr="",text="";
+      rec.onstart=function(){
+        listening=true;$("sp-mic").className="on";paintMic();
+        setStatus("listening");setHeard("");$("sp-res").hidden=true;
+      };
+      rec.onresult=function(e){
+        text="";for(var i=0;i<e.results.length;i++)text+=(i?" ":"")+e.results[i][0].transcript;
+        setHeard(text);
+        var last=e.results[e.results.length-1];
+        if(last.isFinal){
+          var base="";for(var i2=0;i2<e.results.length-1;i2++)base+=e.results[i2][0].transcript+" ";
+          cands=[];for(var k=0;k<last.length;k++)cands.push(base+last[k].transcript);
+        }
+      };
+      rec.onerror=function(e){
+        gotErr=e.error||"error";
+        var m={"not-allowed":"errMic","service-not-allowed":"errMic","no-speech":"errNoSpeech","audio-capture":"errNoMic","network":"errNetwork"};
+        if(gotErr!=="aborted")setStatus(m[gotErr]||"errGeneric");
+      };
+      rec.onend=function(){
+        listening=false;$("sp-mic").className="main";paintMic();
+        if(gotErr)return;
+        if(!cands.length&&text)cands=[text];
+        if(cands.length){setStatus("");evaluate(cands)}
+        else setStatus("errNoSpeech");
+      };
+      try{rec.start()}catch(e){setStatus("errRetry")}
+    }
+
+    function next(){
+      scores.push(best);
+      if(idx<round.length-1){idx++;showPhrase();return}
+      var avg=Math.round(scores.reduce(function(a,b){return a+b},0)/scores.length);
+      $("sp-avg").textContent=avg+"%";
+      endAvg=avg;paintEnd();
+      $("sp-bar").style.width="100%";show("sp-end");
+    }
+
+    $("sp-go").onclick=startRound;
+    $("sp-again").onclick=startRound;
+    $("sp-listen").onclick=function(){play(round[idx])};
+    $("sp-mic").onclick=listen;
+    $("sp-skip").onclick=function(){if(rec&&listening){try{rec.abort()}catch(e){}}next()};
+    $("sp-next").onclick=next;
+    $("sp-lang").onclick=function(){
+      lang=(lang==="en")?"es":"en";
+      D.saveLang(lang);
+      render();
+    };
+    render();
+  });
+  </script>
+</div>
+</body>
+</html>

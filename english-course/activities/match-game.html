@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Match game</title>
+<style>
+/* BRAND FONTS: put the font files in /english-course/assets/fonts/ with these exact names (woff2, ttf or otf) */
+@import url("https://fonts.googleapis.com/css2?family=Schoolbell&display=swap");
+@font-face{font-family:"Hangyaboly";src:url("/english-course/assets/fonts/Hangyaboly.woff2") format("woff2"),url("/english-course/assets/fonts/Hangyaboly.ttf") format("truetype"),url("/english-course/assets/fonts/Hangyaboly.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Bobby Jones Soft";src:url("/english-course/assets/fonts/BobbyJonesSoft.woff2") format("woff2"),url("/english-course/assets/fonts/BobbyJonesSoft.ttf") format("truetype"),url("/english-course/assets/fonts/BobbyJonesSoft.otf") format("opentype");font-display:swap}
+
+body{margin:0;padding:12px;background:transparent}</style>
+</head><body>
+<!-- MATCH GAME WIDGET: paste into a custom HTML/code block on your course platform.
+     The content comes from the module data files (see HOW-TO-EDIT.md). -->
+<div id="mg">
+  <style>
+    #mg{--ink:#2a2a24;--mute:#6a5545;--bg:#f1dfd1;--line:#d2b9a3;--acc:#34631f;--ok:#2e8b57;--bad:#d23f3f;
+      max-width:640px;margin:0 auto;padding:16px 18px;background:var(--bg);border:1px solid var(--line);
+      border-radius:12px;font-family:system-ui,sans-serif;color:var(--ink);box-sizing:border-box}
+    #mg *{box-sizing:border-box}
+    #mg .top{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;gap:10px}
+    #mg .title{font-size:15px;color:var(--mute);margin:0}
+    #mg .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+    #mg .card{aspect-ratio:1;border:2px solid var(--acc);border-radius:12px;background:var(--acc);cursor:pointer;padding:0;
+      display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:52px;transition:border-color .15s,transform .15s}
+    #mg .card .face{display:flex;align-items:center;justify-content:center;width:100%;height:100%;visibility:hidden}
+    #mg .card img{width:100%;height:100%;object-fit:cover;display:block}
+    #mg .card.up,#mg .card.done{background:#fff}
+    #mg .card.up .face,#mg .card.done .face{visibility:visible}
+    #mg .card:hover:not(.up):not(.done){background:#39813a}
+    #mg .card:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+    #mg .card.up{box-shadow:0 0 0 3px rgba(52,99,31,.25)}
+    #mg .card.done{border-color:var(--ok);opacity:.55;cursor:default;position:relative}
+    #mg .card.done::after{content:"\2713";position:absolute;top:6px;right:8px;font:700 18px system-ui;color:var(--ok)}
+    #mg .card.bad{border-color:var(--bad);background:#fff;animation:sh .35s}
+    #mg .card.bad .face{visibility:visible}
+    @keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+    @media (prefers-reduced-motion:reduce){#mg .card.bad{animation:none}}
+    #mg button.again{font:600 14px system-ui,sans-serif;padding:7px 14px;border-radius:999px;border:1.5px solid var(--acc);
+      background:#fff;color:var(--acc);cursor:pointer}
+    #mg button.again:hover{background:var(--acc);color:#fff}
+    #mg button.again:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+    #mg .win{display:none;text-align:center;font:700 22px Georgia,serif;margin:14px 0 0;color:var(--ok)}
+    #mg .win.show{display:block}
+  
+  #mg .langbar{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+  #mg button.lang{font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--acc);
+      background:#fff;color:var(--acc);cursor:pointer}
+  #mg button.lang:hover{background:var(--acc);color:#fff}
+  #mg button.lang:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  </style>
+
+  <div class="langbar"><button type="button" class="lang" id="mg-lang"></button></div>
+  <div class="top">
+    <p class="title" data-i18n="title"></p>
+    <button type="button" class="again" id="mg-again" data-i18n="shuffle"></button>
+  </div>
+  <div class="grid" id="mg-grid"></div>
+  <p class="win" id="mg-win"></p>
+
+  <script src="common.js"></script>
+  <script>
+  EC.ready(function(D){
+    // ===== EDIT HERE =====
+    // The pairs come from the module data file: two words with the same "group" make one pair.
+    var PAIRS=D.pairs();
+    var PAIRS_PER_ROUND=D.count||4; // pairs shown in each round
+    if(!PAIRS.length){D.empty("This module has no matching pairs with pictures yet. Each pair needs two words with the same group and a picture (or an emoji).");return} // 0 = use all pairs; e.g. 4 = pick 4 random pairs each time
+
+    // Instructions in both languages
+    var T={
+      "en": {
+        "langBtn": "Español",
+        "langLabel": "Cambiar a español",
+        "title": "Flip two cards to find a pair.",
+        "shuffle": "Shuffle",
+        "win": "Great job!",
+        "hidden": "Hidden card"
+      },
+      "es": {
+        "langBtn": "English",
+        "langLabel": "Switch to English",
+        "title": "Voltea dos cartas para encontrar una pareja.",
+        "shuffle": "Mezclar",
+        "win": "¡Muy bien!",
+        "hidden": "Carta oculta"
+      }
+    };
+    // =====================
+
+    var DEFAULT_LANG = D.defaultLang;  // set in course.json
+    var lang=(DEFAULT_LANG==="es")?"es":"en";
+    lang=D.initLang(lang);
+    function tr(k,v){
+      var s=(T[lang]&&T[lang][k])||T.en[k]||k;
+      if(v)for(var n in v)s=s.split("{"+n+"}").join(v[n]);
+      return s;
+    }
+    function paintLang(){
+      document.getElementById("mg").setAttribute("lang",lang);
+      var b=document.getElementById("mg-lang");
+      b.textContent=tr("langBtn");b.setAttribute("aria-label",tr("langLabel"));b.setAttribute("lang",lang==="en"?"es":"en");
+      var els=document.getElementById("mg").querySelectorAll("[data-i18n]");
+      for(var i=0;i<els.length;i++)els[i].textContent=tr(els[i].getAttribute("data-i18n"));
+    }
+
+    function render(){
+      paintLang();
+      win.textContent="\u2713 "+tr("win");
+      var hid=grid.querySelectorAll(".card:not(.up):not(.done)");
+      for(var i=0;i<hid.length;i++)hid[i].setAttribute("aria-label",tr("hidden"));
+    }
+
+    var grid=document.getElementById("mg-grid"), win=document.getElementById("mg-win"),
+        sel=null, locked=false, left=0;
+
+    function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+    function play(c){
+      if(c.audio){new Audio(c.audio).play().catch(function(){});return}
+      if(!("speechSynthesis" in window))return;
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(c.say);u.lang="en-US";u.rate=0.8;speechSynthesis.speak(u);
+    }
+
+    function start(){
+      grid.innerHTML="";win.classList.remove("show");sel=null;locked=false;
+      var set=shuffle(PAIRS.map(function(p,i){return {p:p,id:i}}));
+      if(PAIRS_PER_ROUND>0)set=set.slice(0,PAIRS_PER_ROUND);
+      left=set.length;
+      var cards=[];
+      set.forEach(function(s){cards.push({c:s.p.a,id:s.id});cards.push({c:s.p.b,id:s.id})});
+      shuffle(cards).forEach(function(o){
+        var el=document.createElement("button");el.type="button";el.className="card";
+        el.setAttribute("aria-label",tr("hidden"));
+        var face=document.createElement("span");face.className="face";
+        if(o.c.img){var im=document.createElement("img");im.alt="";im.onerror=function(){face.textContent=o.c.emoji||"?"};im.src=o.c.img;face.appendChild(im)}
+        else face.textContent=o.c.emoji||"?";
+        el.appendChild(face);
+        el.onclick=function(){pick(el,o)};
+        grid.appendChild(el);
+      });
+    }
+
+    function pick(el,o){
+      if(locked||el.classList.contains("up")||el.classList.contains("done"))return;
+      el.classList.add("up");el.setAttribute("aria-label",o.c.say);play(o.c);
+      if(!sel){sel={el:el,id:o.id};return}
+      locked=true;var first=sel;sel=null;
+      setTimeout(function(){
+        if(first.el&&first.id===o.id){
+          first.el.className="card done";el.className="card done";left--;
+          if(left===0)win.classList.add("show");
+          locked=false;
+        }else{
+          first.el.className="card up bad";el.className="card up bad";
+          setTimeout(function(){
+            [first.el,el].forEach(function(x){x.className="card";x.setAttribute("aria-label",tr("hidden"))});
+            locked=false;
+          },500);
+        }
+      },900); // pause so the second sound can finish
+    }
+
+    document.getElementById("mg-lang").onclick=function(){
+      lang=(lang==="en")?"es":"en";
+      D.saveLang(lang);
+      render();
+    };
+    document.getElementById("mg-again").onclick=start;
+    start();render();
+  });
+  </script>
+</div>
+
+</body></html>

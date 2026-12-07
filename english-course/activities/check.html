@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Check my files</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#f1dfd1;color:#2a2a24}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font:400 26px Georgia,serif;color:#9c5a26;margin:0 0 4px}
+  p{margin:6px 0;line-height:1.45}
+  .sum{padding:12px 14px;border-radius:10px;margin:14px 0;font-weight:600}
+  .sum.ok{background:#eaf6ef;border:1.5px solid #2e8b57;color:#1f6b40}
+  .sum.bad{background:#fbeaea;border:1.5px solid #d23f3f;color:#a02b2b}
+  .sum.wait{background:#fff;border:1.5px solid #d2b9a3}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #eadccf;vertical-align:top}
+  td.f{word-break:break-all;font-size:13px}
+  td,th{white-space:nowrap} td.f,td.w{white-space:normal}
+  th{background:#e3d6cc;font-size:13px}
+  .y{color:#1f6b40;font-weight:700} .n{color:#a02b2b;font-weight:700} .m{color:#6a5545}
+  code{background:#f6ece3;padding:1px 4px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Check my files</h1>
+  <p>Shows every audio and image named in a module file, and whether the file really exists on the site.
+     Use it after you upload files. Open it like this: <code>check.html?course=beginners-1&amp;module=1</code> (or <code>module=1,2,3</code>).</p>
+  <div class="sum wait" id="sum">Checking...</div>
+  <div id="out"></div>
+</div>
+<script>
+(function(){
+  var ROOT="/english-course/";
+  var q=new URLSearchParams(location.search);
+  var course=(q.get("course")||"beginners-1").replace(/[^a-zA-Z0-9_-]/g,"");
+  var mods=(q.get("module")||q.get("modules")||"1").split(",").map(function(s){return s.trim()}).filter(Boolean);
+  function pad(m){return /^\d+$/.test(m)?("0"+m).slice(-2):m}
+  function file(base,name,ext){
+    if(!name)return "";name=String(name).trim();if(!name)return "";
+    if(!/\.[a-z0-9]+$/i.test(name))name+=ext;
+    if(/^(\/|https?:)/i.test(name))return name;
+    base=base||"";if(base&&base.slice(-1)!=="/")base+="/";return base+name;
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function exists(url){
+    return fetch(url,{method:"HEAD",cache:"no-cache"}).then(function(r){return r.ok}).catch(function(){return false});
+  }
+  var sum=document.getElementById("sum"),out=document.getElementById("out");
+  var jobs=mods.map(function(m){
+    var url=ROOT+course+"/module-"+pad(m)+".json";
+    return fetch(url,{cache:"no-cache"}).then(function(r){
+      if(!r.ok)throw new Error("The file "+url+" does not exist.");
+      return r.text();
+    }).then(function(t){
+      try{return {url:url,data:JSON.parse(t)}}catch(e){throw new Error("The file "+url+" has a typo: "+e.message)}
+    });
+  });
+  Promise.all(jobs).then(function(mm){
+    var rows=[],noPic=0,noAudio=0;
+    mm.forEach(function(m){
+      var d=m.data,A=d.audioFolder||"",I=d.imageFolder||"";
+      (d.phrases||[]).forEach(function(p){
+        var a=file(A,p.audio,".mp3");
+        rows.push({mod:m.url,what:p.text,kind:"audio",url:a});
+      });
+      (d.words||[]).forEach(function(w){
+        var a=file(A,w.audio,".mp3"),i=file(I,w.image,".png");
+        rows.push({mod:m.url,what:w.word,kind:"audio",url:a});
+        rows.push({mod:m.url,what:w.word,kind:"image",url:i,emoji:w.emoji});
+      });
+    });
+    return Promise.all(rows.map(function(r){
+      if(!r.url){r.st="none";return r}
+      return exists(r.url).then(function(ok){r.st=ok?"ok":"missing";return r});
+    })).then(function(rs){
+      var miss=rs.filter(function(r){return r.st==="missing"}).length;
+      var none=rs.filter(function(r){return r.st==="none"}).length;
+      var good=rs.filter(function(r){return r.st==="ok"}).length;
+      sum.className="sum "+(miss?"bad":(good?"ok":"wait"));
+      sum.textContent=miss?(miss+" file"+(miss>1?"s are":" is")+" missing. Fix the name in the module file, or upload the file."):
+        (good?"All named files were found ("+good+")."+(none?" "+none+" item(s) have no file named yet.":""):
+        "No files are named yet in this module ("+none+" items are waiting for an audio or image name).");
+      var h='<table><tr><th>Item</th><th>Type</th><th>File</th><th>Found?</th></tr>';
+      // problems first
+      rs.sort(function(a,b){var o={missing:0,none:1,ok:2};return o[a.st]-o[b.st]});
+      rs.forEach(function(r){
+        var st=r.st==="ok"?'<span class="y">&#10003; yes</span>':
+          r.st==="missing"?'<span class="n">&#10007; NOT FOUND</span>':
+          '<span class="m">no file named'+(r.kind==="audio"?" (computer voice is used)":(r.emoji?" (emoji is used)":" (card is skipped)"))+'</span>';
+        h+='<tr><td class="w">'+esc(r.what)+'</td><td>'+r.kind+'</td><td class="f">'+(r.url?esc(r.url):"")+'</td><td class="w">'+st+'</td></tr>';
+      });
+      out.innerHTML=h+'</table>';
+    });
+  }).catch(function(e){sum.className="sum bad";sum.textContent=e.message});
+})();
+</script>
+</body>
+</html>

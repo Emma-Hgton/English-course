@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Say the word</title>
+<style>
+/* BRAND FONTS: put the font files in /english-course/assets/fonts/ with these exact names (woff2, ttf or otf) */
+@import url("https://fonts.googleapis.com/css2?family=Schoolbell&display=swap");
+@font-face{font-family:"Hangyaboly";src:url("/english-course/assets/fonts/Hangyaboly.woff2") format("woff2"),url("/english-course/assets/fonts/Hangyaboly.ttf") format("truetype"),url("/english-course/assets/fonts/Hangyaboly.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Bobby Jones Soft";src:url("/english-course/assets/fonts/BobbyJonesSoft.woff2") format("woff2"),url("/english-course/assets/fonts/BobbyJonesSoft.ttf") format("truetype"),url("/english-course/assets/fonts/BobbyJonesSoft.otf") format("opentype");font-display:swap}
+body{margin:0;padding:12px;background:transparent}</style>
+</head>
+<body>
+<!-- SAY THE WORD (picture flashcards): see a picture, say the word out loud.
+     Correct = the card turns green and a new one appears. Tap the picture to see (and hear) the word.
+     Instructions can be switched between English and Spanish with the button at the top right.
+     Needs a browser with speech recognition (Chrome, Edge, Safari). The content comes from the module data files (see HOW-TO-EDIT.md). -->
+<div id="fc">
+  <style>
+    #fc{--ink:#2a2a24;--mute:#6a5545;--bg:#f1dfd1;--line:#d2b9a3;--acc:#34631f;--ok:#2e8b57;--bad:#d23f3f;--rec:#d23f3f;
+      max-width:520px;margin:0 auto;padding:20px;background:var(--bg);border:1px solid var(--line);
+      border-radius:12px;font-family:system-ui,sans-serif;color:var(--ink);box-sizing:border-box}
+    #fc *{box-sizing:border-box}
+    #fc [hidden]{display:none!important}
+    #fc .langbar{display:flex;justify-content:flex-end;margin:-6px 0 8px}
+    #fc button.lang{font-size:13px;padding:8px 14px;border-width:1px}
+    #fc .title{font:700 22px Georgia,serif;color:#9c5a26;margin:0 0 6px}
+    #fc .sub{font-size:15px;color:var(--mute);margin:0 0 14px;line-height:1.45}
+    #fc .note{font-size:13px;color:var(--mute);margin:12px 0 0;line-height:1.4}
+    #fc .prog{font-size:14px;color:var(--mute);margin:0 0 10px}
+    #fc .bar{height:6px;background:var(--line);border-radius:3px;margin:0 0 16px;overflow:hidden}
+    #fc .bar i{display:block;height:100%;width:0;background:#9c5a26;transition:width .3s}
+    #fc button{font:600 15px system-ui,sans-serif;padding:9px 20px;border-radius:999px;border:1.5px solid var(--acc);
+      background:#fff;color:var(--acc);cursor:pointer}
+    #fc button:hover:not(:disabled){background:var(--acc);color:#fff}
+    #fc button.main{background:var(--acc);color:#fff}
+    #fc button.main:hover:not(:disabled){background:#39813a}
+    #fc button.on{background:var(--rec);border-color:var(--rec);color:#fff}
+    #fc button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+    #fc button:disabled{opacity:.4;cursor:not-allowed}
+    #fc .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+    #fc .stage{max-width:340px;margin:0 auto 10px;perspective:1000px}
+    #fc button.card{display:block;position:relative;width:100%;aspect-ratio:4/3;padding:0;border:0;border-radius:14px;
+      background:none;color:var(--ink);cursor:pointer}
+    #fc button.card:hover:not(:disabled){background:none;color:var(--ink)}
+    #fc button.card:disabled{opacity:1;cursor:default}
+    #fc .inner{position:absolute;inset:0;transition:transform .5s;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+    #fc .card.flip .inner{transform:rotateY(180deg)}
+    #fc .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;
+      background:#fff;border:2px solid var(--line);border-radius:14px;
+      backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:border-color .2s,box-shadow .2s}
+    #fc .face img{width:100%;height:100%;object-fit:cover;display:block}
+    #fc .front{font-size:88px}
+    #fc .back{transform:rotateY(180deg);flex-direction:column;gap:8px;text-align:center;padding:12px}
+    #fc .word{font:700 34px/1.15 Georgia,serif}
+    #fc .tip{font-size:13px;color:var(--mute)}
+    #fc .card.ok .front{border-color:var(--ok);box-shadow:0 0 0 4px rgba(46,139,87,.25)}
+    #fc .card.ok .front::after{content:"\2713";position:absolute;top:8px;right:14px;font:700 30px system-ui;color:var(--ok);
+      background:rgba(255,255,255,.85);border-radius:50%;width:38px;height:38px;line-height:38px;text-align:center}
+    #fc .card.bad .inner{animation:fcshake .35s}
+    @keyframes fcshake{25%{translate:-5px 0}75%{translate:5px 0}}
+    @media (prefers-reduced-motion:reduce){#fc .inner{transition:none}#fc .card.bad .inner{animation:none}}
+    #fc .help{font-size:14px;color:var(--mute);text-align:center;margin:0 0 12px}
+    #fc .heard{min-height:46px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;
+      font-size:17px;margin:14px 0 0;text-align:center}
+    #fc .heard.empty{color:var(--mute);font-size:15px}
+    #fc .status{font-size:15px;text-align:center;margin:10px 0 0;min-height:22px;color:var(--mute)}
+    #fc .status.good{color:var(--ok);font-weight:600}
+    #fc .final{text-align:center}
+    #fc .big{font:700 48px Georgia,serif;color:#9c5a26;margin:6px 0}
+  #fc .title,#fc .topic{font-family:"Hangyaboly",Georgia,serif;font-weight:400}
+#fc .big{font-family:"Bobby Jones Soft","Hangyaboly",Georgia,serif;font-weight:400}
+  </style>
+
+  <div class="langbar"><button type="button" class="lang" id="fc-lang"></button></div>
+
+  <div id="fc-start">
+    <p class="title" data-i18n="title"></p>
+    <p class="sub" id="fc-intro"></p>
+    <div class="row"><button type="button" class="main" id="fc-go" data-i18n="start"></button></div>
+    <p class="note" data-i18n="privacy"></p>
+  </div>
+
+  <div id="fc-play" hidden>
+    <p class="prog" id="fc-prog" aria-live="polite"></p>
+    <div class="bar"><i id="fc-bar"></i></div>
+    <div class="stage">
+      <button type="button" class="card" id="fc-card">
+        <span class="inner">
+          <span class="face front" id="fc-front"></span>
+          <span class="face back">
+            <span class="word" id="fc-word" lang="en"></span>
+            <span class="tip" data-i18n="tip"></span>
+          </span>
+        </span>
+      </button>
+    </div>
+    <p class="help" id="fc-help"></p>
+    <div class="row">
+      <button type="button" class="main" id="fc-mic"></button>
+      <button type="button" id="fc-skip"></button>
+    </div>
+    <div class="heard empty" id="fc-heard" aria-live="polite"></div>
+    <p class="status" id="fc-status" aria-live="polite"></p>
+  </div>
+
+  <div id="fc-end" class="final" hidden>
+    <p class="title" data-i18n="endTitle"></p>
+    <p class="big" id="fc-score"></p>
+    <p class="sub" id="fc-endmsg"></p>
+    <div class="row"><button type="button" class="main" id="fc-again" data-i18n="again"></button></div>
+  </div>
+
+  <script src="common.js"></script>
+  <script>
+  EC.ready(function(D){
+    // ===== EDIT HERE =====
+    var ROUND_SIZE   = D.count||8;  // cards per round (change with &count= in the link)
+    var NEXT_DELAY   = 1400;  // milliseconds before the next card appears after a correct answer
+    var DEFAULT_LANG = D.defaultLang;  // set in course.json
+    var IMG_BASE   = "";   // the module data file gives the full picture links
+    var AUDIO_BASE = "";   // the module data file gives the full audio links
+    var AUDIO_EXT  = ".mp3";
+
+    // The cards come from the module data file (words that have a picture or an emoji).
+    var ITEMS=D.words.filter(function(w){return w.img||w.emoji}).map(function(w){
+      return {word:w.text,img:w.img,emoji:w.emoji,file:w.src,alt:w.alt};
+    });
+    if(!ITEMS.length){D.empty("This module has no words with pictures yet. Add an image name (or an emoji) to each word.");return}
+
+    // Instructions in both languages. {n}, {i}, {x} and {word} are filled in by the page.
+    // The words on the cards always stay in English.
+    var T={
+      en:{
+        langBtn:"Español", langLabel:"Cambiar a español",
+        title:"Say the word",
+        intro:"You will see a picture. Say the word out loud. If you do not know it, tap the picture to see the word and hear it. Each round has {n} cards.",
+        privacy:"Your voice is turned into text by your browser's speech service. In some browsers this is an online service. This page does not save your voice or your text.",
+        start:"Start", prog:"Card {i} of {n}", tip:"Tap to turn the card back",
+        help:"Say the word out loud. Not sure? Tap the picture.",
+        helpNoSR:"Your browser can't listen to your voice, so practice by yourself: say the word out loud, then tap the picture to check it. (Chrome, Edge or Safari can check your voice.)",
+        speak:"Speak", stop:"Stop", tryAgain:"Try again", skip:"Skip", nextCard:"Next card",
+        heardEmpty:"The computer will write what it hears here.",
+        showWord:"Show the word", showPic:"Show the picture, the word is {word}",
+        listening:"Listening... say the word now.", correct:"Correct! {word}",
+        notQuite1:"Not quite. Try again.", notQuite2:"Not quite. Tap the picture to see the word, then say it again.",
+        errMic:"We can't use your microphone. Allow microphone access in your browser, then try again.",
+        errNoSpeech:"We didn't hear you. Try again, a little louder.", errNoMic:"We can't find a microphone.",
+        errNetwork:"Speech recognition needs an internet connection.", errGeneric:"Something went wrong. Please try again.",
+        endTitle:"Round complete!", score:"{x} of {n}",
+        endAll:"You said every word on your own. Great work!",
+        endSome:"That is how many you said without help. Try another round with different cards.",
+        endNoSR:"Good practice. Try another round with different cards.", again:"Another round"
+      },
+      es:{
+        langBtn:"English", langLabel:"Switch to English",
+        title:"Di la palabra",
+        intro:"Verás una imagen. Di la palabra en inglés, en voz alta. Si no la sabes, toca la imagen para ver la palabra y escucharla. Cada ronda tiene {n} tarjetas.",
+        privacy:"Tu navegador convierte tu voz en texto con su servicio de reconocimiento de voz. En algunos navegadores es un servicio en línea. Esta página no guarda tu voz ni tu texto.",
+        start:"Comenzar", prog:"Tarjeta {i} de {n}", tip:"Toca para volver a la imagen",
+        help:"Di la palabra en voz alta. ¿No la sabes? Toca la imagen.",
+        helpNoSR:"Tu navegador no puede escuchar tu voz, así que practica tú solo: di la palabra en voz alta y toca la imagen para comprobarla. (Chrome, Edge o Safari pueden comprobar tu voz.)",
+        speak:"Hablar", stop:"Detener", tryAgain:"Intentar de nuevo", skip:"Omitir", nextCard:"Siguiente tarjeta",
+        heardEmpty:"Aquí aparecerá lo que la computadora escuche.",
+        showWord:"Mostrar la palabra", showPic:"Mostrar la imagen, la palabra es {word}",
+        listening:"Escuchando... di la palabra ahora.", correct:"¡Correcto! {word}",
+        notQuite1:"Casi. Inténtalo de nuevo.", notQuite2:"Casi. Toca la imagen para ver la palabra y díla otra vez.",
+        errMic:"No podemos usar tu micrófono. Permite el acceso al micrófono en tu navegador e inténtalo de nuevo.",
+        errNoSpeech:"No te escuchamos. Inténtalo de nuevo, un poco más fuerte.", errNoMic:"No encontramos un micrófono.",
+        errNetwork:"El reconocimiento de voz necesita conexión a internet.", errGeneric:"Algo salió mal. Inténtalo de nuevo.",
+        endTitle:"¡Ronda completa!", score:"{x} de {n}",
+        endAll:"Dijiste todas las palabras sin ayuda. ¡Buen trabajo!",
+        endSome:"Estas son las que dijiste sin ayuda. Prueba otra ronda con tarjetas distintas.",
+        endNoSR:"Buena práctica. Prueba otra ronda con tarjetas distintas.", again:"Otra ronda"
+      }
+    };
+    // =====================
+
+    //#MATCH-START
+    function norm(s){
+      return String(s).toLowerCase().replace(/[‘’]/g,"'").replace(/'/g,"")
+        .replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(Boolean)
+        .map(function(w){return w==="knew"?"new":w});
+    }
+    function inOrder(exp,typ){
+      var i=0;
+      for(var j=0;j<typ.length&&i<exp.length;j++){if(typ[j]===exp[i])i++}
+      return i===exp.length;
+    }
+    // Correct if every expected word is heard, in order. Extra words ("a new house") are fine.
+    function heardOk(item,cands){
+      var targets=[item.word].concat(item.alt||[]).map(norm);
+      return cands.some(function(c){
+        var t=norm(c);
+        return targets.some(function(e){return e.length&&inOrder(e,t)});
+      });
+    }
+    //#MATCH-END
+
+    var $=function(i){return document.getElementById(i)};
+    var root=$("fc");
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    var lang=(DEFAULT_LANG==="es")?"es":"en";
+    lang=D.initLang(lang);
+
+    var round=[],idx=0,queue=[],ownCount=0,helped=false,locked=false,fails=0,audio=null,rec=null,listening=false,timer=null;
+    var statusState={key:"",vars:null,good:false},heardText="",micState="speak";
+
+    function t(k,v){
+      var s=(T[lang]&&T[lang][k])||T.en[k]||k;
+      if(v)for(var n in v)s=s.split("{"+n+"}").join(v[n]);
+      return s;
+    }
+
+    function setStatus(key,good,vars){statusState={key:key||"",vars:vars||null,good:!!good};paintStatus()}
+    function paintStatus(){
+      var s=$("fc-status");
+      s.textContent=statusState.key?t(statusState.key,statusState.vars):"";
+      s.className="status"+(statusState.good?" good":"");
+    }
+    function setHeard(text){heardText=text||"";paintHeard()}
+    function paintHeard(){
+      var h=$("fc-heard");
+      if(heardText){h.textContent=heardText;h.className="heard"}
+      else{h.textContent=t("heardEmpty");h.className="heard empty"}
+    }
+    function paintMic(){
+      var m=$("fc-mic");
+      m.textContent=(micState==="stop"?"■ "+t("stop"):"🎤 "+t(micState==="again"?"tryAgain":"speak"));
+    }
+    function paintProg(){$("fc-prog").textContent=round.length?t("prog",{i:idx+1,n:round.length}):""}
+    function paintEnd(){
+      if(!SR){$("fc-score").textContent="";$("fc-endmsg").textContent=t("endNoSR");return}
+      $("fc-score").textContent=t("score",{x:ownCount,n:round.length});
+      $("fc-endmsg").textContent=ownCount===round.length?t("endAll"):t("endSome");
+    }
+    function paintCardLabel(){
+      var card=$("fc-card"),it=round[idx];
+      card.setAttribute("aria-label",(it&&card.classList.contains("flip"))?t("showPic",{word:it.word}):t("showWord"));
+    }
+
+    // Writes every instruction in the chosen language.
+    function render(){
+      root.setAttribute("lang",lang);
+      $("fc-lang").textContent=t("langBtn");
+      $("fc-lang").setAttribute("aria-label",t("langLabel"));
+      $("fc-lang").setAttribute("lang",lang==="en"?"es":"en");
+      var els=root.querySelectorAll("[data-i18n]");
+      for(var i=0;i<els.length;i++)els[i].textContent=t(els[i].getAttribute("data-i18n"));
+      $("fc-intro").textContent=t("intro",{n:ROUND_SIZE});
+      $("fc-help").textContent=SR?t("help"):t("helpNoSR");
+      $("fc-skip").textContent=SR?t("skip"):t("nextCard");
+      paintProg();paintMic();paintStatus();paintHeard();paintCardLabel();
+      if(!$("fc-end").hidden)paintEnd();
+    }
+
+    function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+    function draw(n){
+      var out=[],used={};
+      while(out.length<n&&out.length<ITEMS.length){
+        if(!queue.length)queue=shuffle(ITEMS.map(function(_,i){return i}));
+        var k=queue.shift();if(used[k])continue;used[k]=1;out.push(ITEMS[k]);
+      }
+      return shuffle(out);
+    }
+    function speak(text){
+      if(!("speechSynthesis" in window))return;
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=0.8;speechSynthesis.speak(u);
+    }
+    function stopSound(){
+      if(audio){audio.pause();audio=null}
+      if("speechSynthesis" in window)speechSynthesis.cancel();
+    }
+    function play(it){
+      stopSound();
+      if(it.file){
+        var done=false,fb=function(){if(!done){done=true;speak(it.word)}};
+        var src=AUDIO_BASE+it.file+(/\.[a-z0-9]+$/i.test(it.file)?"":AUDIO_EXT);
+        audio=new Audio(src);audio.onerror=fb;
+        var p=audio.play();if(p&&p.catch)p.catch(fb);return;
+      }
+      speak(it.word);
+    }
+    function show(id){["fc-start","fc-play","fc-end"].forEach(function(x){$(x).hidden=(x!==id)})}
+
+    function startRound(){
+      round=draw(ROUND_SIZE);idx=0;ownCount=0;show("fc-play");showCard();
+    }
+    function showCard(){
+      var it=round[idx];
+      helped=false;locked=false;fails=0;
+      clearTimeout(timer);
+      if(rec&&listening){try{rec.abort()}catch(e){}}
+      stopSound();
+      $("fc-bar").style.width=(idx/round.length*100)+"%";
+      var card=$("fc-card");card.className="card";card.disabled=false;
+      var front=$("fc-front");front.textContent="";
+      if(it.img){
+        var im=new Image();im.alt="";
+        im.onerror=function(){front.textContent=it.emoji||"?"};
+        im.src=IMG_BASE+it.img;front.appendChild(im);
+      }else front.textContent=it.emoji||"?";
+      $("fc-word").textContent=it.word;
+      micState="speak";$("fc-mic").className="main";$("fc-mic").disabled=false;$("fc-skip").disabled=false;
+      setHeard("");setStatus("");
+      paintProg();paintMic();paintCardLabel();
+    }
+
+    function flip(){
+      if(locked)return;
+      var card=$("fc-card"),it=round[idx];
+      card.classList.toggle("flip");
+      if(card.classList.contains("flip")){helped=true;play(it)}else stopSound();
+      paintCardLabel();
+    }
+
+    function success(){
+      locked=true;
+      var card=$("fc-card");
+      card.classList.remove("flip");card.classList.add("ok");card.disabled=true;
+      $("fc-mic").disabled=true;$("fc-skip").disabled=true;
+      if(!helped)ownCount++;
+      setStatus("correct",true,{word:round[idx].word});paintCardLabel();
+      timer=setTimeout(next,NEXT_DELAY);
+    }
+    function evaluate(cands){
+      if(locked)return;
+      if(heardOk(round[idx],cands)){success();return}
+      fails++;
+      var card=$("fc-card");card.classList.remove("bad");void card.offsetWidth;card.classList.add("bad");
+      setStatus(fails>=2?"notQuite2":"notQuite1");
+    }
+
+    function listen(){
+      if(locked)return;
+      if(listening){try{rec.stop()}catch(e){}return}
+      stopSound();
+      rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.maxAlternatives=3;rec.continuous=false;
+      var cands=[],gotErr="",text="";
+      rec.onstart=function(){
+        listening=true;micState="stop";$("fc-mic").className="on";paintMic();
+        setStatus("listening");setHeard("");
+      };
+      rec.onresult=function(e){
+        text="";for(var i=0;i<e.results.length;i++)text+=(i?" ":"")+e.results[i][0].transcript;
+        setHeard(text);
+        var last=e.results[e.results.length-1];
+        if(last.isFinal){
+          var base="";for(var i2=0;i2<e.results.length-1;i2++)base+=e.results[i2][0].transcript+" ";
+          cands=[];for(var k=0;k<last.length;k++)cands.push(base+last[k].transcript);
+        }
+      };
+      rec.onerror=function(e){
+        gotErr=e.error||"error";
+        var m={"not-allowed":"errMic","service-not-allowed":"errMic","no-speech":"errNoSpeech",
+               "audio-capture":"errNoMic","network":"errNetwork"};
+        if(gotErr!=="aborted")setStatus(m[gotErr]||"errGeneric");
+      };
+      rec.onend=function(){
+        listening=false;
+        if(!gotErr&&!locked){
+          if(!cands.length&&text)cands=[text];
+          if(cands.length)evaluate(cands);
+          else setStatus("errNoSpeech");
+        }
+        micState=(!locked&&fails)?"again":"speak";$("fc-mic").className="main";paintMic();
+      };
+      try{rec.start()}catch(e){setStatus("errGeneric")}
+    }
+
+    function next(){
+      clearTimeout(timer);
+      if(idx<round.length-1){idx++;showCard();return}
+      $("fc-bar").style.width="100%";
+      show("fc-end");paintEnd();
+    }
+
+    if(!SR){
+      // No speech recognition: the cards still work as plain flashcards.
+      $("fc-mic").hidden=true;$("fc-heard").hidden=true;
+    }
+
+    $("fc-go").onclick=startRound;
+    $("fc-again").onclick=startRound;
+    $("fc-card").onclick=flip;
+    $("fc-mic").onclick=listen;
+    $("fc-skip").onclick=function(){
+      if(rec&&listening){try{rec.abort()}catch(e){}}
+      if(SR)helped=true;
+      next();
+    };
+    $("fc-lang").onclick=function(){
+      lang=(lang==="en")?"es":"en";
+      D.saveLang(lang);
+      render();
+    };
+
+    render();
+  });
+  </script>
+</div>
+</body>
+</html>
