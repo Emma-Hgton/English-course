@@ -1,0 +1,428 @@
+{
+ "title": "Module 4 - Where are you from?",
+ "audioFolder": "/english-course/assets/module-04/audio/",
+ "imageFolder": "/english-course/assets/module-04/images/",
+ "memoryRounds": {
+  "1": [
+   3,
+   5,
+   7
+  ],
+  "2": [
+   3,
+   5,
+   8
+  ],
+  "default": [
+   3,
+   5,
+   8
+  ]
+ },
+ "phrases": [
+  {
+   "text": "Where are you from?",
+   "es": "¿De dónde eres?",
+   "audio": "01-where-are-you-from.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "I'm from Mexico. I'm Mexican.",
+   "es": "Soy de México. Soy mexicano.",
+   "audio": "02-im-from-mexico.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "He is from Canada. He's Canadian.",
+   "es": "Él es de Canadá. Él es canadiense.",
+   "audio": "03-he-is-from-canada.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "Anna and Emma are from Spain. They are Spanish.",
+   "es": "Anna y Emma son de España. Son españolas.",
+   "audio": "04-anna-emma-are-fromspain.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "Pablo is from Colombia. He is Colombian",
+   "es": "Pablo es de Colombia. Él es colombiano",
+   "audio": "05-he-is-colombian.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "Camille is from France. She is French.",
+   "es": "Camille es de Francia. Es francesa.",
+   "audio": "06-she-is-french.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "Chris is from the UK. He's British.",
+   "es": "Chris es del Reino Unido. Es británico.",
+   "audio": "07-he-is-british.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "Lee is from South Korea. He is Korean.",
+   "es": "Lee es de Corea del Sur. Es coreano.",
+   "audio": "08-he-is-korean.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "Maya is from the US. She is American",
+   "es": "Maya es de los Estados Unidos. Es americana.",
+   "audio": "09-maya-is-from-the-us.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "Ogie is from Jamaica. He is Jamaican",
+   "es": "Ogie es de Jamaica. Es jamaicano/jamaiquino",
+   "audio": "10-ogie-is-jamaican.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "Luca is from Australia. He is Australian",
+   "es": "Luca es de Australia. Es australiano.",
+   "audio": "11-luca-is-australian.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "Japan is in Asia.",
+   "es": "Japón está en Asia",
+   "audio": "12-japan-is-in-asia.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "Morocco is a country in Africa.",
+   "es": "Marruecos es un país en África",
+   "audio": "13-morocco-is-a-country.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "Australia is in Oceania.",
+   "es": "Australia está en Oceanía",
+   "audio": "14-australia-is-in-oceania.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "Europe is a continent.",
+   "es": "Europa es un continente",
+   "audio": "15-europe-is-a-continent.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "Africa",
+   "es": "África",
+   "image": "0-africa.png",
+   "audio": "",
+   "pairImage": "0-africa-2.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "Asia",
+   "es": "Asia",
+   "image": "0-asia.png",
+   "audio": "",
+   "pairImage": "0-asia-2.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "Europe",
+   "es": "Europa",
+   "image": "0-europe.png",
+   "audio": "",
+   "pairImage": "0-europe-2.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "North America",
+   "es": "Norteamérica",
+   "image": "0-north-america.png",
+   "audio": "",
+   "pairImage": "0-north-america-2.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "South America",
+   "es": "Sudamérica",
+   "image": "0-south-america.png",
+   "audio": "",
+   "pairImage": "0-south-america-2.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "Oceania",
+   "es": "Oceanía",
+   "image": "0-oceania.png",
+   "audio": "",
+   "pairImage": "0-oceania-2.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "the world",
+   "es": "el mundo",
+   "image": "0-the-world.png",
+   "audio": "",
+   "pairImage": "0-the-world-2.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "American",
+   "es": "estadounidense",
+   "image": "american.png",
+   "audio": "american.mp3",
+   "pairImage": "the-us.png",
+   "pairAudio": "the-united-states.m4a",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "Australian",
+   "es": "australiano",
+   "image": "australian.png",
+   "audio": "australian.m4a",
+   "pairImage": "australia.png",
+   "pairAudio": "australia.m4a",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "British",
+   "es": "británico",
+   "image": "british.png",
+   "audio": "british.m4a",
+   "pairImage": "the-uk.png",
+   "pairAudio": "the-united-kingdom.m4a",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "Canadian",
+   "es": "canadiense",
+   "image": "canadian.png",
+   "audio": "canadian.m4a",
+   "pairImage": "canada.png",
+   "pairAudio": "canada.m4a",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "Colombian",
+   "es": "colombiano",
+   "image": "colombian.png",
+   "audio": "colombian.m4a",
+   "pairImage": "colombia.png",
+   "pairAudio": "colombia.m4a",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "French",
+   "es": "francés",
+   "image": "french.png",
+   "audio": "french.m4a",
+   "pairImage": "france.png",
+   "pairAudio": "france.m4a",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "Jamaican",
+   "es": "jamaicano",
+   "image": "jamaican.png",
+   "audio": "jamaican.m4a",
+   "pairImage": "jamaica.png",
+   "pairAudio": "jamaica.m4a",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "Japanese",
+   "es": "japonés",
+   "image": "japanese.png",
+   "audio": "japanese.m4a",
+   "pairImage": "japan.png",
+   "pairAudio": "japan.m4a",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "Korean",
+   "es": "coreano",
+   "image": "korean.png",
+   "audio": "korean.m4a",
+   "pairImage": "korea.png",
+   "pairAudio": "south-korea.mp3",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "Mexican",
+   "es": "mexicano",
+   "image": "mexican.png",
+   "audio": "mexican.m4a",
+   "pairImage": "mexico.png",
+   "pairAudio": "mexico.m4a",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "Moroccan",
+   "es": "marroquí",
+   "image": "moroccan.png",
+   "audio": "moroccan.m4a",
+   "pairImage": "morocco.png",
+   "pairAudio": "morocco.m4a",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "Spanish",
+   "es": "español",
+   "image": "spanish.png",
+   "audio": "spanish.m4a",
+   "pairImage": "spain.png",
+   "pairAudio": "spain.m4a",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  }
+ ]
+}

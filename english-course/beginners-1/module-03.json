@@ -1,0 +1,317 @@
+{
+ "title": "Module 3 - How are you?",
+ "audioFolder": "/english-course/assets/module-03/audio/",
+ "imageFolder": "/english-course/assets/module-03/images/",
+ "memoryRounds": [
+  4,
+  6,
+  8
+ ],
+ "phrases": [
+  {
+   "text": "How are you?",
+   "es": "¿Cómo estás?",
+   "audio": "01-how-are-you.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "I'm fine, thank you. And you?",
+   "es": "Bien, gracias. ¿Y tú?",
+   "audio": "02-im-fine-thank-you.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "I am happy",
+   "es": "Estoy feliz",
+   "audio": "03-i-am-happy.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "I am tired",
+   "es": "Estoy cansado/a",
+   "audio": "04-i-am-tired.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "You are sad",
+   "es": "Estás triste",
+   "audio": "05-you-are-sad.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "He is sick",
+   "es": "Él está enfermo",
+   "audio": "06-he-is-sick.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "She is angry",
+   "es": "Ella está enojada",
+   "audio": "07-she-is-angry.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "We are excited",
+   "es": "Estamos emocionados",
+   "audio": "08-we-are-excited.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "They are bored",
+   "es": "(Ellos) están aburridos",
+   "audio": "09-they-are-bored.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "I am confused",
+   "es": "Estoy confundido",
+   "audio": "10-i-am-confused.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "He is nervous",
+   "es": "Él está nervioso",
+   "audio": "11-he-is-nervous.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "She is scared",
+   "es": "Ella está asustada",
+   "audio": "12-she-is-scared.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "You are surprised",
+   "es": "Tú estás sorprendido/a",
+   "audio": "13-you-are-surprised.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "He is worried",
+   "es": "Él está preocupado",
+   "audio": "14-he-is-worried.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "She is embarrassed",
+   "es": "Ella está apenada",
+   "audio": "15-she-is-embarrassed.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "angry",
+   "es": "enojado",
+   "image": "angry-noah.png",
+   "audio": "angry.m4a",
+   "pairImage": "angry.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "bored",
+   "es": "aburrido",
+   "image": "bored-pablo.png",
+   "audio": "bored.m4a",
+   "pairImage": "bored.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "confused",
+   "es": "confundido",
+   "image": "confused-anna.png",
+   "audio": "confused.m4a",
+   "pairImage": "confused.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "embarrassed",
+   "es": "apenado/avergonzado",
+   "image": "embarrassed-anna.png",
+   "audio": "embarrassed.m4a",
+   "pairImage": "embarrassed.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "excited",
+   "es": "emocionado",
+   "image": "excited-emma.png",
+   "audio": "excited.m4a",
+   "pairImage": "excited.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "fine",
+   "es": "bien",
+   "image": "fine-anna.png",
+   "audio": "fine.m4a",
+   "pairImage": "fine.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "happy",
+   "es": "feliz",
+   "image": "happy-noah.png",
+   "audio": "happy.m4a",
+   "pairImage": "happy.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "nervous",
+   "es": "nervioso",
+   "image": "nervous-emma.png",
+   "audio": "nervous.mp3",
+   "pairImage": "nervous.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "sad",
+   "es": "triste",
+   "image": "sad-emma.png",
+   "audio": "sad.m4a",
+   "pairImage": "sad.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "scared",
+   "es": "asustado",
+   "image": "scared-anna.png",
+   "audio": "scared.m4a",
+   "pairImage": "scared.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "sick",
+   "es": "enfermo",
+   "image": "sick-pablo.png",
+   "audio": "sick.m4a",
+   "pairImage": "sick.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "surprised",
+   "es": "sorprendido",
+   "image": "surprised-anna.png",
+   "audio": "surprised.m4a",
+   "pairImage": "surprised.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "tired",
+   "es": "cansado",
+   "image": "tired-pablo.png",
+   "audio": "tired.m4a",
+   "pairImage": "tired.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "worried",
+   "es": "preocupado",
+   "image": "worried-noah.png",
+   "audio": "worried.mp3",
+   "pairImage": "worried.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  }
+ ]
+}

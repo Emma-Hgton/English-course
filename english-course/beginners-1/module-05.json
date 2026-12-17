@@ -1,0 +1,740 @@
+{
+ "title": "Module 5 - How old are you?",
+ "audioFolder": "/english-course/assets/module-05/audio/",
+ "imageFolder": "/english-course/assets/module-05/images/",
+ "memoryRounds": {
+  "default": [
+   4,
+   7,
+   10
+  ]
+ },
+ "phrases": [
+  {
+   "text": "How old are you?",
+   "es": "¿Cuántos años tienes?",
+   "audio": "how-old-are-you.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "I am twenty-five years old",
+   "es": "Tengo 25 años",
+   "audio": "i-am-25.mp3",
+   "build": true,
+   "alt": [
+    "I am 25 years old",
+    "I'm 25 years old"
+   ],
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "How old is he?",
+   "es": "¿Cuántos años tiene (él)?",
+   "audio": "how-old-is-he.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "He is eleven.",
+   "es": "Tiene once",
+   "audio": "he-is-11.mp3",
+   "build": true,
+   "alt": [
+    "He is 11"
+   ],
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "He is thirteen, not thirty",
+   "es": "Él tiene trece, no treinta",
+   "audio": "he-is-13-not-30.mp3",
+   "build": true,
+   "alt": [
+    "He is 13, not 30"
+   ],
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "She is fourteen, not forty",
+   "es": "Ella tiene catorce, no cuarenta",
+   "audio": "she-is-14-not-40.mp3",
+   "build": true,
+   "alt": [
+    "She is 14, not 40"
+   ],
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "Fifteen, not fifty.",
+   "es": "Quince, no cincuenta.",
+   "audio": "fifteen-not-fifty.mp3",
+   "build": true,
+   "alt": [
+    "15, not 50"
+   ],
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "Age is just a number",
+   "es": "La edad es solo un número",
+   "audio": "age-is-just-a-number.mp3",
+   "build": true,
+   "skip": [
+    "dictation"
+   ]
+  },
+  {
+   "text": "My mom is forty-six",
+   "es": "Mi mamá tiene 46",
+   "audio": "my-mom-is-46.mp3",
+   "build": true,
+   "alt": [
+    "My mom is 46"
+   ],
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "We are seventeen",
+   "es": "Tenemos 17 años",
+   "audio": "we-are-17.mp3",
+   "build": true,
+   "alt": [
+    "We are 17"
+   ],
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "How old is your sister?",
+   "es": "¿Cuántos años tiene tu hermana?",
+   "audio": "how-old-is-your-sister.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "My grandpa is sixty, not sixteen",
+   "es": "Mi abuelo tiene sesenta, no dieciséis",
+   "audio": "my-grandpa-is-60-not-16.mp3",
+   "build": true,
+   "alt": [
+    "My grandpa is 60, not 16"
+   ],
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "My grandma is eighty",
+   "es": "Mi abuela tiene ochenta",
+   "audio": "my-grandma-is-80.mp3",
+   "build": true,
+   "alt": [
+    "My grandma is 80"
+   ],
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "My dad is fifty",
+   "es": "Mi papá tiene 50",
+   "audio": "my-dad-is-50.mp3",
+   "build": true,
+   "alt": [
+    "My dad is 50"
+   ],
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "zero",
+   "es": "cero",
+   "image": "0.png",
+   "audio": "0-zero.mp3",
+   "pairImage": "0-zero.png",
+   "alt": [
+    "0"
+   ],
+   "emoji": "0",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "one",
+   "es": "uno",
+   "image": "1.png",
+   "audio": "01-one.mp3",
+   "pairImage": "1-one.png",
+   "alt": [
+    "1"
+   ],
+   "emoji": "1",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "two",
+   "es": "dos",
+   "image": "2.png",
+   "audio": "02-two.mp3",
+   "pairImage": "2-two.png",
+   "alt": [
+    "2"
+   ],
+   "emoji": "2",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "three",
+   "es": "tres",
+   "image": "3.png",
+   "audio": "03.mp3",
+   "pairImage": "3-three.png",
+   "alt": [
+    "3"
+   ],
+   "emoji": "3",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "four",
+   "es": "cuatro",
+   "image": "4.png",
+   "audio": "04.mp3",
+   "pairImage": "4-four.png",
+   "alt": [
+    "4"
+   ],
+   "emoji": "4",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "five",
+   "es": "cinco",
+   "image": "5.png",
+   "audio": "05.mp3",
+   "pairImage": "5-five.png",
+   "alt": [
+    "5"
+   ],
+   "emoji": "5",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "six",
+   "es": "seis",
+   "image": "6.png",
+   "audio": "06.mp3",
+   "pairImage": "6-six.png",
+   "alt": [
+    "6"
+   ],
+   "emoji": "6",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "seven",
+   "es": "siete",
+   "image": "7.png",
+   "audio": "07.mp3",
+   "pairImage": "7-seven.png",
+   "alt": [
+    "7"
+   ],
+   "emoji": "7",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "eight",
+   "es": "ocho",
+   "image": "8.png",
+   "audio": "08.mp3",
+   "pairImage": "8-eight.png",
+   "alt": [
+    "8"
+   ],
+   "emoji": "8",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "nine",
+   "es": "nueve",
+   "image": "9.png",
+   "audio": "09.mp3",
+   "pairImage": "9-nine.png",
+   "alt": [
+    "9"
+   ],
+   "emoji": "9",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "ten",
+   "es": "diez",
+   "image": "10.png",
+   "audio": "10.mp3",
+   "pairImage": "10-ten.png",
+   "alt": [
+    "10"
+   ],
+   "emoji": "10",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "1"
+  },
+  {
+   "word": "ten",
+   "es": "diez",
+   "image": "10.png",
+   "audio": "10.mp3",
+   "pairImage": "10-ten.png",
+   "alt": [
+    "10"
+   ],
+   "emoji": "10",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "eleven",
+   "es": "once",
+   "image": "11.png",
+   "audio": "11.mp3",
+   "pairImage": "11-eleven.png",
+   "alt": [
+    "11"
+   ],
+   "emoji": "11",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "twelve",
+   "es": "doce",
+   "image": "12.png",
+   "audio": "12.mp3",
+   "pairImage": "12-twelve.png",
+   "alt": [
+    "12"
+   ],
+   "emoji": "12",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "thirteen",
+   "es": "trece",
+   "image": "13.png",
+   "audio": "13.mp3",
+   "pairImage": "13-three.png",
+   "alt": [
+    "13"
+   ],
+   "emoji": "13",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "fourteen",
+   "es": "catorce",
+   "image": "14.png",
+   "audio": "14.mp3",
+   "pairImage": "14-fourteen.png",
+   "alt": [
+    "14"
+   ],
+   "emoji": "14",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "fifteen",
+   "es": "quince",
+   "image": "15.png",
+   "audio": "15.mp3",
+   "pairImage": "15-fifteen.png",
+   "alt": [
+    "15"
+   ],
+   "emoji": "15",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "sixteen",
+   "es": "dieciséis",
+   "image": "16.png",
+   "audio": "16.mp3",
+   "pairImage": "16-sixteen.png",
+   "alt": [
+    "16"
+   ],
+   "emoji": "16",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "seventeen",
+   "es": "diecisiete",
+   "image": "17.png",
+   "audio": "17.mp3",
+   "pairImage": "17-seventeen.png",
+   "alt": [
+    "17"
+   ],
+   "emoji": "17",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "eighteen",
+   "es": "dieciocho",
+   "image": "18.png",
+   "audio": "18.mp3",
+   "pairImage": "18-eighteen.png",
+   "alt": [
+    "18"
+   ],
+   "emoji": "18",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "nineteen",
+   "es": "diecinueve",
+   "image": "19.png",
+   "audio": "19.mp3",
+   "pairImage": "19-nineteen.png",
+   "alt": [
+    "19"
+   ],
+   "emoji": "19",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "twenty",
+   "es": "veinte",
+   "image": "20.png",
+   "audio": "20.mp3",
+   "pairImage": "20-tenteen.png",
+   "alt": [
+    "20"
+   ],
+   "emoji": "20",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "2"
+  },
+  {
+   "word": "ten",
+   "es": "diez",
+   "image": "10.png",
+   "audio": "10.mp3",
+   "pairImage": "10-ten.png",
+   "alt": [
+    "10"
+   ],
+   "emoji": "10",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "3"
+  },
+  {
+   "word": "twenty",
+   "es": "veinte",
+   "image": "20.png",
+   "audio": "20.mp3",
+   "pairImage": "20-tenteen.png",
+   "alt": [
+    "20"
+   ],
+   "emoji": "20",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "3"
+  },
+  {
+   "word": "thirty",
+   "es": "treinta",
+   "image": "30.png",
+   "audio": "30.mp3",
+   "pairImage": "30-thirty.png",
+   "alt": [
+    "30"
+   ],
+   "emoji": "30",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "3"
+  },
+  {
+   "word": "forty",
+   "es": "cuarenta",
+   "image": "40.png",
+   "audio": "40.mp3",
+   "pairImage": "40-forty.png",
+   "alt": [
+    "40"
+   ],
+   "emoji": "40",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "3"
+  },
+  {
+   "word": "fifty",
+   "es": "cincuenta",
+   "image": "50.png",
+   "audio": "50.mp3",
+   "pairImage": "50-fifty.png",
+   "alt": [
+    "50"
+   ],
+   "emoji": "50",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "3"
+  },
+  {
+   "word": "sixty",
+   "es": "sesenta",
+   "image": "60.png",
+   "audio": "60.mp3",
+   "pairImage": "60-sixty.png",
+   "alt": [
+    "60"
+   ],
+   "emoji": "60",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "3"
+  },
+  {
+   "word": "seventy",
+   "es": "setenta",
+   "image": "70.png",
+   "audio": "70.mp3",
+   "pairImage": "70-seventy.png",
+   "alt": [
+    "70"
+   ],
+   "emoji": "70",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "3"
+  },
+  {
+   "word": "eighty",
+   "es": "ochenta",
+   "image": "80.png",
+   "audio": "80.mp3",
+   "pairImage": "80-eighty.png",
+   "alt": [
+    "80"
+   ],
+   "emoji": "80",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "3"
+  },
+  {
+   "word": "ninety",
+   "es": "noventa",
+   "image": "90.png",
+   "audio": "90.mp3",
+   "pairImage": "90-ninety.png",
+   "alt": [
+    "90"
+   ],
+   "emoji": "90",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "3"
+  },
+  {
+   "word": "one hundred",
+   "es": "cien",
+   "image": "100.png",
+   "audio": "100.mp3",
+   "pairImage": "100-one-hundred.png",
+   "alt": [
+    "100"
+   ],
+   "emoji": "100",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "3"
+  },
+  {
+   "word": "one thousand",
+   "es": "mil",
+   "image": "1000.png",
+   "audio": "1000.mp3",
+   "pairImage": "1000-one-thousand.png",
+   "alt": [
+    "1000"
+   ],
+   "emoji": "1000",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "3"
+  }
+ ]
+}
