@@ -63,7 +63,7 @@
   {
    "text": "My name is Emma",
    "es": "Mi nombre es Emma",
-   "audio": "07-my-name-is-Emma.mp3",
+   "audio": "07-my-name-is-emma.mp3",
    "skip": [
     "dictation"
    ],
@@ -276,7 +276,7 @@
   {
    "word": "thank you",
    "es": "gracias",
-   "audio": "16-gracias.mp3"
+   "audio": "16-thank-you.mp3"
   }
  ]
 }
