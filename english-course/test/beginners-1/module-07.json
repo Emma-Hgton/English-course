@@ -1,0 +1,278 @@
+{
+ "title": "Module 7 - Survival phrases",
+ "audioFolder": "/english-course/assets/module-07/audio/",
+ "imageFolder": "/english-course/assets/module-07/images/",
+ "phrases": [
+  {
+   "text": "Excuse me",
+   "es": "Disculpe / Con permiso",
+   "audio": "01-excuse-me.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "I'm sorry",
+   "es": "Lo siento",
+   "audio": "02-im-sorry.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "Pardon?",
+   "es": "¿Perdón? / ¿Cómo?",
+   "audio": "03-pardon.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "Can you help me, please?",
+   "es": "¿Puede ayudarme, por favor?",
+   "audio": "04-can-you-help-me.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "Can you repeat that, please?",
+   "es": "¿Puede repetir eso, por favor?",
+   "audio": "05-repeat-that.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "Can you speak more slowly, please?",
+   "es": "¿Puede hablar más despacio, por favor?",
+   "audio": "06-speak-slowly.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "I don't understand",
+   "es": "No entiendo",
+   "audio": "07-i-dont-understand.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "I don't know",
+   "es": "No sé",
+   "audio": "08-i-dont-know.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "I speak a little English",
+   "es": "Hablo un poco de inglés",
+   "audio": "09-i-speak-a-little-english.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "Do you speak Spanish?",
+   "es": "¿Hablas español?",
+   "audio": "10-speak-spanish.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "Sorry, I'm learning English",
+   "es": "Perdón, estoy aprendiendo inglés",
+   "audio": "11-learning-english.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "How do you spell that?",
+   "es": "¿Cómo se escribe eso?",
+   "audio": "12-how-spell-that.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "What does \"___\" mean?",
+   "es": "¿Qué significa \"___\"?",
+   "audio": "13-what-does-mean.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "What does \"coffee\" mean?",
+   "es": "¿Qué significa \"coffee\"?",
+   "audio": "14-coffee-mean.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "It means \"café\" in Spanish",
+   "es": "Significa \"café\" en español",
+   "audio": "15-means-cafe.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "Please",
+   "es": "Por favor",
+   "audio": "16-please.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "Thank you",
+   "es": "Gracias",
+   "audio": "17-thank-you.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "survival"
+  },
+  {
+   "text": "Bye!",
+   "es": "¡Chao!",
+   "audio": "18-bye.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "goodbyes"
+  },
+  {
+   "text": "Goodbye!",
+   "es": "¡Adiós!",
+   "audio": "19-goodbye.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "goodbyes"
+  },
+  {
+   "text": "See you!",
+   "es": "¡Nos vemos!",
+   "audio": "20-see-you.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "goodbyes"
+  },
+  {
+   "text": "See you later!",
+   "es": "¡Hasta luego!",
+   "audio": "21-see-you-later.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "goodbyes"
+  },
+  {
+   "text": "See you tomorrow!",
+   "es": "¡Hasta mañana!",
+   "audio": "22-see-you-tomorrow.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "goodbyes"
+  },
+  {
+   "text": "See you soon!",
+   "es": "¡Hasta pronto!",
+   "audio": "23-see-you-soon.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "goodbyes"
+  },
+  {
+   "text": "Have a nice day",
+   "es": "Que tengas un buen día",
+   "audio": "24-have-a-nice-day.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "goodbyes"
+  },
+  {
+   "text": "Take care!",
+   "es": "¡Cuídate!",
+   "audio": "25-take-care.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "goodbyes"
+  },
+  {
+   "text": "Good night!",
+   "es": "¡Buenas noches!",
+   "audio": "26-good-night.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "goodbyes"
+  },
+  {
+   "text": "I have to go!",
+   "es": "¡Tengo que irme!",
+   "audio": "27-i-have-to-go.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "goodbyes"
+  }
+ ],
+ "words": []
+}

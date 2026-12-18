@@ -1,0 +1,780 @@
+{
+ "title": "Module 6 - How do you spell it?",
+ "audioFolder": "/english-course/assets/module-06/audio/",
+ "imageFolder": "/english-course/assets/module-06/images/",
+ "memoryRounds": {
+  "vowels": [
+   3,
+   6
+  ],
+  "consonants-1": [
+   3,
+   5,
+   8
+  ],
+  "consonants-2": [
+   3,
+   5,
+   7
+  ],
+  "consonants-3": [
+   3,
+   5,
+   7
+  ],
+  "default": [
+   3,
+   5,
+   8
+  ]
+ },
+ "phrases": [
+  {
+   "text": "A",
+   "es": "",
+   "audio": "a.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "vowels"
+  },
+  {
+   "text": "E",
+   "es": "",
+   "audio": "e.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "vowels"
+  },
+  {
+   "text": "I",
+   "es": "",
+   "audio": "i.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "vowels"
+  },
+  {
+   "text": "O",
+   "es": "",
+   "audio": "o.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "vowels"
+  },
+  {
+   "text": "U",
+   "es": "",
+   "audio": "u.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "vowels"
+  },
+  {
+   "text": "Vowels",
+   "es": "vocales",
+   "audio": "vowels.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "vowels"
+  },
+  {
+   "text": "B",
+   "es": "",
+   "audio": "b.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-1"
+  },
+  {
+   "text": "C",
+   "es": "",
+   "audio": "c.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-1"
+  },
+  {
+   "text": "D",
+   "es": "",
+   "audio": "d.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-1"
+  },
+  {
+   "text": "F",
+   "es": "",
+   "audio": "f.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-1"
+  },
+  {
+   "text": "G",
+   "es": "",
+   "audio": "g.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-1"
+  },
+  {
+   "text": "H",
+   "es": "",
+   "audio": "h.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-1"
+  },
+  {
+   "text": "J",
+   "es": "",
+   "audio": "j.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-1"
+  },
+  {
+   "text": "Consonants",
+   "es": "consonantes",
+   "audio": "consonants.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-1"
+  },
+  {
+   "text": "K",
+   "es": "",
+   "audio": "k.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-2"
+  },
+  {
+   "text": "L",
+   "es": "",
+   "audio": "l.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-2"
+  },
+  {
+   "text": "M",
+   "es": "",
+   "audio": "m.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-2"
+  },
+  {
+   "text": "N",
+   "es": "",
+   "audio": "n.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-2"
+  },
+  {
+   "text": "P",
+   "es": "",
+   "audio": "p.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-2"
+  },
+  {
+   "text": "Q",
+   "es": "",
+   "audio": "q.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-2"
+  },
+  {
+   "text": "R",
+   "es": "",
+   "audio": "r.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-2"
+  },
+  {
+   "text": "S",
+   "es": "",
+   "audio": "s.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-3"
+  },
+  {
+   "text": "T",
+   "es": "",
+   "audio": "t.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-3"
+  },
+  {
+   "text": "V",
+   "es": "",
+   "audio": "v.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-3"
+  },
+  {
+   "text": "W",
+   "es": "",
+   "audio": "w.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-3"
+  },
+  {
+   "text": "X",
+   "es": "",
+   "audio": "x.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-3"
+  },
+  {
+   "text": "Y",
+   "es": "",
+   "audio": "y.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-3"
+  },
+  {
+   "text": "Z",
+   "es": "",
+   "audio": "z.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "consonants-3"
+  },
+  {
+   "text": "How do you spell it?",
+   "es": "¿Cómo se escribe?",
+   "audio": "01-how-spell-it.mp3",
+   "skip": [
+    "dictation"
+   ],
+   "set": "spelling"
+  },
+  {
+   "text": "How do you spell your name?",
+   "es": "¿Cómo se escribe tu nombre?",
+   "audio": "02-how-spell-name.mp3",
+   "skip": [
+    "dictation"
+   ],
+   "set": "spelling"
+  },
+  {
+   "text": "N-O-A-H. Noah.",
+   "es": "N-O-A-H. Noah.",
+   "audio": "03-noah-spelling.mp3",
+   "skip": [
+    "dictation"
+   ],
+   "set": "spelling"
+  },
+  {
+   "text": "E-M-M-A. With a double M",
+   "es": "E-M-M-A. Con doble M",
+   "audio": "04-emma-spelling.mp3",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ],
+   "set": "spelling"
+  },
+  {
+   "text": "A-N-N-A. Anna with double N.",
+   "es": "A-N-N-A. Anna con doble N.",
+   "audio": "05-anna-spelling.mp3",
+   "skip": [
+    "dictation"
+   ],
+   "set": "spelling"
+  },
+  {
+   "text": "My name is Pablo. P-A-B-L-O.",
+   "es": "Mi nombre es Pablo. P-A-B-L-O.",
+   "audio": "06-pablo.mp3",
+   "skip": [
+    "dictation"
+   ],
+   "set": "spelling"
+  },
+  {
+   "text": "Is it B or V?",
+   "es": "¿Es B o V?",
+   "audio": "07-b-or-v.mp3",
+   "skip": [
+    "dictation"
+   ],
+   "set": "spelling"
+  },
+  {
+   "text": "My last name is Harrington.",
+   "es": "Mi apellido es Harrington.",
+   "audio": "08-harrington.mp3",
+   "skip": [
+    "dictation"
+   ],
+   "set": "spelling"
+  },
+  {
+   "text": "How do you spell your last name?",
+   "es": "¿Cómo se escribe tu apellido?",
+   "audio": "11-last-name.mp3",
+   "skip": [
+    "dictation"
+   ],
+   "set": "spelling"
+  },
+  {
+   "text": "H-A-double R-I-N-G-T-O-N",
+   "es": "H-A-doble R-I-N-G-T-O-N",
+   "audio": "09-harrington-spelling.mp3",
+   "skip": [
+    "dictation"
+   ],
+   "set": "spelling"
+  },
+  {
+   "text": "Thank you!",
+   "es": "¡Gracias!",
+   "audio": "10-thankyou.mp3",
+   "skip": [
+    "say-it",
+    "dictation"
+   ],
+   "set": "spelling"
+  }
+ ],
+ "words": [
+  {
+   "word": "A",
+   "es": "",
+   "image": "a.png",
+   "audio": "a.mp3",
+   "pairImage": "a.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "vowels"
+  },
+  {
+   "word": "E",
+   "es": "",
+   "image": "e.png",
+   "audio": "e.mp3",
+   "pairImage": "e.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "vowels"
+  },
+  {
+   "word": "I",
+   "es": "",
+   "image": "i.png",
+   "audio": "i.mp3",
+   "pairImage": "i.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "vowels"
+  },
+  {
+   "word": "O",
+   "es": "",
+   "image": "o.png",
+   "audio": "o.mp3",
+   "pairImage": "o.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "vowels"
+  },
+  {
+   "word": "U",
+   "es": "",
+   "image": "u.png",
+   "audio": "u.mp3",
+   "pairImage": "u.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "vowels"
+  },
+  {
+   "word": "vowels",
+   "es": "vocales",
+   "image": "vowels.png",
+   "audio": "vowels.mp3",
+   "pairImage": "vowels.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "vowels"
+  },
+  {
+   "word": "B",
+   "es": "",
+   "image": "b.png",
+   "audio": "b.mp3",
+   "pairImage": "b.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-1"
+  },
+  {
+   "word": "C",
+   "es": "",
+   "image": "c.png",
+   "audio": "c.mp3",
+   "pairImage": "c.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-1"
+  },
+  {
+   "word": "D",
+   "es": "",
+   "image": "d.png",
+   "audio": "d.mp3",
+   "pairImage": "d.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-1"
+  },
+  {
+   "word": "F",
+   "es": "",
+   "image": "f.png",
+   "audio": "f.mp3",
+   "pairImage": "f.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-1"
+  },
+  {
+   "word": "G",
+   "es": "",
+   "image": "g.png",
+   "audio": "g.mp3",
+   "pairImage": "g.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-1"
+  },
+  {
+   "word": "H",
+   "es": "",
+   "image": "h.png",
+   "audio": "h.mp3",
+   "pairImage": "h.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-1"
+  },
+  {
+   "word": "J",
+   "es": "",
+   "image": "j.png",
+   "audio": "j.mp3",
+   "pairImage": "j.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-1"
+  },
+  {
+   "word": "consonants",
+   "es": "consonantes",
+   "image": "consonants.png",
+   "audio": "consonants.mp3",
+   "pairImage": "consonants.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-1"
+  },
+  {
+   "word": "K",
+   "es": "",
+   "image": "k.png",
+   "audio": "k.mp3",
+   "pairImage": "k.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-2"
+  },
+  {
+   "word": "L",
+   "es": "",
+   "image": "l.png",
+   "audio": "l.mp3",
+   "pairImage": "l.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-2"
+  },
+  {
+   "word": "M",
+   "es": "",
+   "image": "m.png",
+   "audio": "m.mp3",
+   "pairImage": "m.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-2"
+  },
+  {
+   "word": "N",
+   "es": "",
+   "image": "n.png",
+   "audio": "n.mp3",
+   "pairImage": "n.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-2"
+  },
+  {
+   "word": "P",
+   "es": "",
+   "image": "p.png",
+   "audio": "p.mp3",
+   "pairImage": "p.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-2"
+  },
+  {
+   "word": "Q",
+   "es": "",
+   "image": "q.png",
+   "audio": "q.mp3",
+   "pairImage": "q.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-2"
+  },
+  {
+   "word": "R",
+   "es": "",
+   "image": "r.png",
+   "audio": "r.mp3",
+   "pairImage": "r.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-2"
+  },
+  {
+   "word": "S",
+   "es": "",
+   "image": "s.png",
+   "audio": "s.mp3",
+   "pairImage": "s.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-3"
+  },
+  {
+   "word": "T",
+   "es": "",
+   "image": "t.png",
+   "audio": "t.mp3",
+   "pairImage": "t.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-3"
+  },
+  {
+   "word": "V",
+   "es": "",
+   "image": "v.png",
+   "audio": "v.mp3",
+   "pairImage": "v.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-3"
+  },
+  {
+   "word": "W",
+   "es": "",
+   "image": "w.png",
+   "audio": "w.mp3",
+   "pairImage": "w.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-3"
+  },
+  {
+   "word": "X",
+   "es": "",
+   "image": "x.png",
+   "audio": "x.mp3",
+   "pairImage": "x.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-3"
+  },
+  {
+   "word": "Y",
+   "es": "",
+   "image": "y.png",
+   "audio": "y.mp3",
+   "pairImage": "y.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-3"
+  },
+  {
+   "word": "Z",
+   "es": "",
+   "image": "z.png",
+   "audio": "z.mp3",
+   "pairImage": "z.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "set": "consonants-3"
+  }
+ ]
+}

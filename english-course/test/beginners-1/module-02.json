@@ -1,0 +1,445 @@
+{
+ "title": "Module 2 - My family",
+ "audioFolder": "/english-course/assets/module-02/audio/",
+ "imageFolder": "/english-course/assets/module-02/images/",
+ "memoryRounds": [
+  3,
+  6,
+  10
+ ],
+ "phrases": [
+  {
+   "text": "I",
+   "es": "yo",
+   "audio": "01-i.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "You",
+   "es": "tú",
+   "audio": "02-you.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "He",
+   "es": "él",
+   "audio": "03-he.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "She",
+   "es": "ella",
+   "audio": "04-she.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "It",
+   "es": "eso (objetos o animales)",
+   "audio": "05-it.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "We",
+   "es": "nosotros/as",
+   "audio": "06-we.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "You",
+   "es": "ustedes",
+   "audio": "02-you.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "They",
+   "es": "ellos/ellas",
+   "audio": "07-they.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "family",
+   "es": "familia",
+   "audio": "08-family.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "mom or mother",
+   "es": "mamá o madre",
+   "audio": "09-mom-mother.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "dad or father",
+   "es": "papá o padre",
+   "audio": "10-dad-father.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "parents",
+   "es": "padres",
+   "audio": "11-parents.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "sister",
+   "es": "hermana",
+   "audio": "12-sister.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "brother",
+   "es": "hermano",
+   "audio": "13-brother.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "siblings",
+   "es": "hermanos",
+   "audio": "14-siblings.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "grandma or grandmother",
+   "es": "abue o abuela",
+   "audio": "15-grandma-grandmother.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "grandpa or grandfather",
+   "es": "abue o abuelo",
+   "audio": "16-grandpa-grandfather.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "grandparents",
+   "es": "abuelos",
+   "audio": "17-grandparents.m4a",
+   "skip": [
+    "read-out-loud",
+    "dictation"
+   ]
+  },
+  {
+   "text": "I am Anna",
+   "es": "Yo soy Anna",
+   "audio": "18-i-am-anna.m4a",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "She is my mom",
+   "es": "Ella es mi mamá",
+   "audio": "19-she-is-my-mom.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "He is my brother",
+   "es": "Él es mi hermano",
+   "audio": "20-he-is-my-brother.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "It is my coffee",
+   "es": "Es mi café",
+   "audio": "21-it-is-my-coffee.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "They are my parents",
+   "es": "Ellos son mis papás",
+   "audio": "22-they-are-my-parents.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "We are a family",
+   "es": "Somos una familia",
+   "audio": "23-we-are-a-family.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "You are nice",
+   "es": "Eres agradable/simpático",
+   "audio": "24-you-are-nice.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "Anna is my sister",
+   "es": "Anna es mi hermana",
+   "audio": "25-anna-is-my-sister.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "Camille is my friend",
+   "es": "Camille es mi amiga",
+   "audio": "26-camille-is-my-friend.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "They are my siblings",
+   "es": "Son mis hermanos",
+   "audio": "27-they-are-my-siblings.mp3",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "What is your name?",
+   "es": "¿Cuál es tu nombre?",
+   "audio": "/english-course/assets/module-01/audio/06-whats-your-name.mp3",
+   "build": true,
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "Nice to meet you!",
+   "es": "Un placer conocerte",
+   "audio": "/english-course/assets/module-01/audio/09-nice-to-meet-you.m4a",
+   "build": true,
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "text": "Welcome to Coffee Talk",
+   "es": "Bienvenido/a a Coffee Talk",
+   "audio": "/english-course/assets/module-01/audio/11-welcome-to-coffee-talk.m4a",
+   "build": true,
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "family",
+   "es": "familia",
+   "image": "01-family.png",
+   "audio": "08-family.m4a",
+   "pairImage": "01-pair.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "mom or mother",
+   "es": "mamá o madre",
+   "image": "02-mom-mother.png",
+   "audio": "09-mom-mother.m4a",
+   "pairImage": "02-pair.png",
+   "alt": [
+    "mom",
+    "mother"
+   ],
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "dad or father",
+   "es": "papá o padre",
+   "image": "03-dad-father.png",
+   "audio": "10-dad-father.m4a",
+   "pairImage": "03-pair.png",
+   "alt": [
+    "dad",
+    "father"
+   ],
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "parents",
+   "es": "padres",
+   "image": "04-parents.png",
+   "audio": "11-parents.m4a",
+   "pairImage": "04-pair.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "sister",
+   "es": "hermana",
+   "image": "05-sister.png",
+   "audio": "12-sister.m4a",
+   "pairImage": "05-pair.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "brother",
+   "es": "hermano",
+   "image": "06-brother.png",
+   "audio": "13-brother.m4a",
+   "pairImage": "06-pair.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "siblings",
+   "es": "hermanos",
+   "image": "07-siblings.png",
+   "audio": "14-siblings.m4a",
+   "pairImage": "07-pair.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "grandma or grandmother",
+   "es": "abue o abuela",
+   "image": "08-grandma-grandmother.png",
+   "audio": "15-grandma-grandmother.m4a",
+   "pairImage": "08-pair.png",
+   "alt": [
+    "grandma",
+    "grandmother"
+   ],
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "grandpa or grandfather",
+   "es": "abue o abuelo",
+   "image": "09-grandpa-grandfather.png",
+   "audio": "16-grandpa-grandfather.m4a",
+   "pairImage": "09-pair.png",
+   "alt": [
+    "grandpa",
+    "grandfather"
+   ],
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  },
+  {
+   "word": "grandparents",
+   "es": "abuelos",
+   "image": "10-grandparents.png",
+   "audio": "17-grandparents.m4a",
+   "pairImage": "10-pair.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ]
+  }
+ ]
+}

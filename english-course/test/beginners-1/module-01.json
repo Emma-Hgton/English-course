@@ -1,0 +1,627 @@
+{
+ "title": "Module 1 - Say hello!",
+ "audioFolder": "/english-course/assets/module-01/audio/",
+ "imageFolder": "/english-course/assets/module-01/images/",
+ "memoryRounds": {
+  "1": [
+   3,
+   5,
+   8
+  ],
+  "2": [
+   3,
+   5,
+   8
+  ],
+  "default": [
+   3,
+   5,
+   8
+  ]
+ },
+ "phrases": [
+  {
+   "text": "Hello!",
+   "es": "Hola",
+   "audio": "01-hello.m4a",
+   "skip": [
+    "dictation"
+   ],
+   "sets": [
+    "default"
+   ]
+  },
+  {
+   "text": "Hi Noah!",
+   "es": "Hola Noah",
+   "audio": "02-hi-noah.m4a",
+   "skip": [
+    "dictation"
+   ],
+   "sets": [
+    "default"
+   ],
+   "build": true
+  },
+  {
+   "text": "Good morning!",
+   "es": "Buenos días",
+   "audio": "03-good-morning.m4a",
+   "skip": [
+    "dictation"
+   ],
+   "sets": [
+    "default"
+   ]
+  },
+  {
+   "text": "Good afternoon!",
+   "es": "Buenas tardes",
+   "audio": "04-good-afternoon.mp3",
+   "skip": [
+    "dictation"
+   ],
+   "sets": [
+    "default"
+   ]
+  },
+  {
+   "text": "Good evening!",
+   "es": "Buenas noches",
+   "audio": "05-good-evening.mp3",
+   "skip": [
+    "dictation"
+   ],
+   "sets": [
+    "default"
+   ]
+  },
+  {
+   "text": "What's your name?",
+   "es": "¿Cuál es tu nombre?",
+   "audio": "06-whats-your-name.mp3",
+   "skip": [
+    "dictation"
+   ],
+   "sets": [
+    "default"
+   ],
+   "alt": [
+    "What is your name?"
+   ]
+  },
+  {
+   "text": "My name is Emma",
+   "es": "Mi nombre es Emma",
+   "audio": "07-my-name-is-Emma.mp3",
+   "skip": [
+    "dictation"
+   ],
+   "sets": [
+    "default",
+    "b2"
+   ],
+   "build": true
+  },
+  {
+   "text": "I am Anna",
+   "es": "Yo soy Anna",
+   "audio": "08-i-am-anna.m4a",
+   "alt": [
+    "I'm Anna"
+   ],
+   "skip": [
+    "dictation"
+   ],
+   "sets": [
+    "default",
+    "b1"
+   ],
+   "build": true
+  },
+  {
+   "text": "Nice to meet you!",
+   "es": "Un placer conocerte",
+   "audio": "09-nice-to-meet-you.m4a",
+   "skip": [
+    "dictation"
+   ],
+   "sets": [
+    "default"
+   ]
+  },
+  {
+   "text": "You too!",
+   "es": "Igualmente",
+   "audio": "10-you-too.mp3",
+   "skip": [
+    "dictation"
+   ],
+   "sets": [
+    "default"
+   ]
+  },
+  {
+   "text": "Welcome to Coffee Talk",
+   "es": "Bienvenido/a a Coffee Talk",
+   "audio": "11-welcome-to-coffee-talk.m4a",
+   "skip": [
+    "dictation"
+   ],
+   "sets": [
+    "default"
+   ]
+  },
+  {
+   "text": "I am Noah",
+   "es": "Yo soy Noah",
+   "audio": "",
+   "build": true,
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "default",
+    "b1"
+   ]
+  },
+  {
+   "text": "I am Emma",
+   "es": "Yo soy Emma",
+   "audio": "",
+   "build": true,
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "default",
+    "b1"
+   ]
+  },
+  {
+   "text": "My name is Noah",
+   "es": "Mi nombre es Noah",
+   "audio": "",
+   "build": true,
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "default",
+    "b2"
+   ]
+  },
+  {
+   "text": "My name is Anna",
+   "es": "Mi nombre es Anna",
+   "audio": "",
+   "build": true,
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "default",
+    "b2"
+   ]
+  },
+  {
+   "text": "Hi, I am Anna",
+   "es": "Hola, soy Anna",
+   "audio": "",
+   "build": true,
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "default",
+    "b3"
+   ]
+  },
+  {
+   "text": "Hello, I am Noah",
+   "es": "Hola, soy Noah",
+   "audio": "",
+   "build": true,
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "default",
+    "b3"
+   ]
+  },
+  {
+   "text": "Good morning, my name is Emma",
+   "es": "Buenos días, mi nombre es Emma",
+   "audio": "",
+   "build": true,
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "default",
+    "b3"
+   ]
+  },
+  {
+   "text": "I am Pablo",
+   "es": "Yo soy Pablo",
+   "audio": "",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "b1"
+   ]
+  },
+  {
+   "text": "I am Camille",
+   "es": "Yo soy Camille",
+   "audio": "",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "b1"
+   ]
+  },
+  {
+   "text": "I am Chris",
+   "es": "Yo soy Chris",
+   "audio": "",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "b1"
+   ]
+  },
+  {
+   "text": "My name is Pablo",
+   "es": "Mi nombre es Pablo",
+   "audio": "",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "b2"
+   ]
+  },
+  {
+   "text": "My name is Camille",
+   "es": "Mi nombre es Camille",
+   "audio": "",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "b2"
+   ]
+  },
+  {
+   "text": "My name is Chris",
+   "es": "Mi nombre es Chris",
+   "audio": "",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "b2"
+   ]
+  },
+  {
+   "text": "Good afternoon, my name is Pablo",
+   "es": "Buenas tardes, mi nombre es Pablo",
+   "audio": "",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "b3"
+   ]
+  },
+  {
+   "text": "Good evening, I am Camille",
+   "es": "Buenas noches, yo soy Camille",
+   "audio": "",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "b3"
+   ]
+  },
+  {
+   "text": "Hello, my name is Chris",
+   "es": "Hola, mi nombre es Chris",
+   "audio": "",
+   "build": true,
+   "skip": [
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "b3"
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "Hello!",
+   "es": "hola",
+   "image": "01-hello-hi.png",
+   "audio": "01-hello.m4a",
+   "alt": [
+    "Hi"
+   ],
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "pairImage": "01-pair.png",
+   "sets": [
+    "default",
+    "1",
+    "2",
+    "g"
+   ],
+   "main": [
+    "1"
+   ]
+  },
+  {
+   "word": "Good morning!",
+   "es": "buenos días",
+   "image": "02-good-morning.png",
+   "audio": "03-good-morning.m4a",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "pairImage": "02-pair.png",
+   "sets": [
+    "default",
+    "2",
+    "g"
+   ],
+   "main": [
+    "2"
+   ]
+  },
+  {
+   "word": "Good afternoon!",
+   "es": "buenas tardes",
+   "image": "03-good-afternoon.png",
+   "audio": "04-good-afternoon.mp3",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "pairImage": "03-pair.png",
+   "sets": [
+    "default",
+    "2",
+    "g"
+   ],
+   "main": [
+    "2"
+   ]
+  },
+  {
+   "word": "Good evening!",
+   "es": "buenas noches",
+   "image": "04-good-evening.png",
+   "audio": "05-good-evening.mp3",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "pairImage": "04-pair.png",
+   "sets": [
+    "default",
+    "2",
+    "g"
+   ],
+   "main": [
+    "2"
+   ]
+  },
+  {
+   "word": "Nice to meet you!",
+   "es": "un placer conocerte",
+   "image": "05-nice-to-meet-you.png",
+   "audio": "09-nice-to-meet-you.m4a",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "pairImage": "05-pair.png",
+   "sets": [
+    "default"
+   ]
+  },
+  {
+   "word": "coffee",
+   "es": "café",
+   "image": "06-coffee.png",
+   "audio": "12-coffee.mp3",
+   "pairImage": "06-pair.png",
+   "sets": [
+    "default",
+    "1",
+    "2"
+   ],
+   "main": [
+    "1"
+   ]
+  },
+  {
+   "word": "green tea",
+   "es": "té",
+   "image": "07-green-tea.png",
+   "audio": "13-green-tea.mp3",
+   "pairImage": "07-pair.png",
+   "sets": [
+    "default"
+   ]
+  },
+  {
+   "word": "hot chocolate",
+   "es": "chocolate caliente",
+   "image": "08-hot-chocolate.png",
+   "audio": "14-hot-chocolate.mp3",
+   "pairImage": "08-pair.png",
+   "sets": [
+    "default",
+    "1",
+    "2"
+   ],
+   "main": [
+    "1"
+   ]
+  },
+  {
+   "word": "please",
+   "es": "por favor",
+   "audio": "15-please.mp3",
+   "sets": [
+    "default"
+   ]
+  },
+  {
+   "word": "thank you",
+   "es": "gracias",
+   "audio": "16-gracias.mp3",
+   "sets": [
+    "default"
+   ]
+  },
+  {
+   "word": "one",
+   "es": "uno",
+   "image": "/english-course/assets/module-05/images/1.png",
+   "audio": "/english-course/assets/module-05/audio/01-one.mp3",
+   "pairImage": "/english-course/assets/module-05/images/1-one.png",
+   "alt": [
+    "1"
+   ],
+   "emoji": "1",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "word": "two",
+   "es": "dos",
+   "image": "/english-course/assets/module-05/images/2.png",
+   "audio": "/english-course/assets/module-05/audio/02-two.mp3",
+   "pairImage": "/english-course/assets/module-05/images/2-two.png",
+   "alt": [
+    "2"
+   ],
+   "emoji": "2",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "word": "three",
+   "es": "tres",
+   "image": "/english-course/assets/module-05/images/3.png",
+   "audio": "/english-course/assets/module-05/audio/03.mp3",
+   "pairImage": "/english-course/assets/module-05/images/3-three.png",
+   "alt": [
+    "3"
+   ],
+   "emoji": "3",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "word": "A",
+   "es": "",
+   "image": "/english-course/assets/module-06/images/a.png",
+   "audio": "/english-course/assets/module-06/audio/a.mp3",
+   "pairImage": "/english-course/assets/module-06/images/a.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "word": "I",
+   "es": "",
+   "image": "/english-course/assets/module-06/images/i.png",
+   "audio": "/english-course/assets/module-06/audio/i.mp3",
+   "pairImage": "/english-course/assets/module-06/images/i.png",
+   "skip": [
+    "read-out-loud",
+    "say-it",
+    "dictation"
+   ],
+   "sets": [
+    "1",
+    "2"
+   ]
+  }
+ ]
+}
