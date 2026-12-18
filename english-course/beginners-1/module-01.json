@@ -243,7 +243,8 @@
    "skip": [
     "read-out-loud",
     "say-it",
-    "dictation"
+    "dictation",
+    "flashcards"
    ],
    "pairImage": "05-pair.png"
   },
